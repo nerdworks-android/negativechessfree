@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Lobby entries — any authenticated user can read/write their own
+    match /lobby/{lobbyId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.hostId == request.auth.uid;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null && resource.data.hostId == request.auth.uid;
+    }
+
+    // Games — participants can read/write
+    match /games/{gameId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null &&
+        (resource.data.hostId == request.auth.uid || resource.data.guestId == request.auth.uid);
+    }
+  }
+}

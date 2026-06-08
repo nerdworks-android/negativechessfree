@@ -1,0 +1,38 @@
+# Android build outputs
+build/
+*/build/
+.gradle/
+*/.gradle/
+
+# Android Studio / IDE
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config (contains SDK paths — machine-specific)
+local.properties
+
+# Signing key — never commit to a public repo
+*.keystore
+*.jks
+
+# Claude Code session memory (local assistant state)
+.claude/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Compiled APKs and release artifacts
+*.apk
+*.aab
+**/release/output.json
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

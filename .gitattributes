@@ -1,0 +1,6 @@
+# Keep shell scripts with LF so they run on Linux/Mac CI
+gradlew text eol=lf
+*.sh   text eol=lf
+
+# Windows line endings for everything else
+* text=auto

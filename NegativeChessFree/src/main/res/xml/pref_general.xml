@@ -1,0 +1,100 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <PreferenceCategory
+        android:title="General">
+    <SwitchPreference
+        android:title="Music and Sounds" 
+        android:summaryOn="Set OFF to disable sounds"
+        android:summaryOff="Set ON to enable sounds"
+        android:key="shared_preferences_options_sound_enable"
+        android:defaultValue="true"
+        />
+
+        <SwitchPreference
+            android:title="In-Game Warnings"
+            android:summaryOn="Set OFF to disable warnings"
+            android:summaryOff="Set ON to enable warnings"
+            android:key="shared_preferences_options_show_move_warnings_in_game"
+            android:defaultValue="true"
+            />
+
+        <!-- NOTE: ListPreference's summary should be set to its value by the activity code. -->
+        <ListPreference
+            android:defaultValue="2"
+            android:entries="@array/pref_list_chess_piece_set_names"
+            android:entryValues="@array/pref_list_chess_piece_set_values"
+            android:key="chessPieceSet"
+            android:negativeButtonText="@null"
+            android:positiveButtonText="@null"
+            android:title="Select Chess Pieces"
+            />
+
+        <ListPreference
+            android:defaultValue="1"
+            android:entries="@array/pref_list_animation_speed_names"
+            android:entryValues="@array/pref_list_animation_speed_values"
+            android:key="animationSpeed"
+            android:negativeButtonText="@null"
+            android:positiveButtonText="@null"
+            android:title="Animation Speed"
+            />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="Online Gaming">
+
+        <SwitchPreference
+            android:title="Enable Chat"
+            android:summaryOn="Set OFF to disable chat"
+            android:summaryOff="Set ON to enable chat"
+            android:key="shared_preferences_options_enable_online_gaming_chat"
+            android:defaultValue="true"
+            />
+
+        <SwitchPreference
+            android:title="Share Nickname"
+            android:summaryOn="Set OFF to disable sharing"
+            android:summaryOff="Set ON to enable sharing"
+            android:key="shared_preferences_options_enable_online_gaming_share_nickname"
+            android:defaultValue="false"
+            />
+
+    </PreferenceCategory>
+
+
+    <PreferenceCategory 
+        android:title="Advanced Players Only">
+
+        <SwitchPreference
+        	android:title="Advanced Options"
+        	android:summaryOn="Set to OFF to disable advanced options"
+        	android:summaryOff="Set to ON to enable advanced options"
+        	android:key="shared_preferences_options_enable_advanced_options"
+        	android:defaultValue="false"
+        	/>
+        
+        <CheckBoxPreference
+        	android:title="Autoselect for capture move"
+        	android:summary="When the only move is to capture using one piece, your piece is automatically selected for the next move"
+        	android:key="shared_preferences_options_auto_select"
+        	android:defaultValue="false"
+        	android:dependency="shared_preferences_options_enable_advanced_options"
+        	/>
+        
+        <CheckBoxPreference
+        	android:title="Autoplay single capture"
+        	android:summary="If only a single capture move is available, the move is automatically executed without user input"
+        	android:key="shared_preferences_options_auto_kill"
+        	android:defaultValue="false"
+        	android:dependency="shared_preferences_options_enable_advanced_options"
+        	/>
+        
+        </PreferenceCategory>
+    
+    
+    <!--
+         NOTE: Hide buttons to simplify the UI. Users can touch outside the dialog to
+         dismiss it.
+    -->
+</PreferenceScreen>

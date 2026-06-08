@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="chat_message_01_good_luck">Good luck</string>
+    <string name="chat_message_02_take_it_easy_on_me">Take it easy on me</string>
+    <string name="chat_message_03_nice_move">Nice move</string>
+    <string name="chat_message_04_you_are_good">You\'re good !</string>
+    <string name="chat_message_05_you_play_fast">You play fast !</string>
+    <string name="chat_message_06_bad_luck">Bad luck</string>
+    <string name="chat_message_07_well_played">Well played</string>
+    <string name="chat_message_08_great_game">Great Game</string>
+    <string name="chat_message_09_ha_ha">HaHa</string>
+
+    <string name="chat_message_v2_01_good_luck">Good luck</string>
+    <string name="chat_message_v2_02_thanks">Thanks</string>
+    <string name="chat_message_v2_03_oops">Oops</string>
+    <string name="chat_message_v2_04_nice_move">Nice move</string>
+    <string name="chat_message_v2_05_good_game">Good game</string>
+    <string name="chat_message_v2_06_bad_luck">Bad luck</string>
+    <string name="chat_message_v2_07_well_played">Well played</string>
+    <string name="chat_message_v2_08_ha_ha">Ha Ha</string>
+    <string name="chat_message_v2_09_draw_request">Draw?</string>
+    <string name="chat_message_v2_10_youre_good">You\'re very good !</string>
+    <string name="chat_message_v2_11_sorry_gotta_go">Sorry gotta go</string>
+
+    <string name="chat_throw_you_have_disabled_chat_in_settings">You have disabled chat in settings</string>
+    <string name="chat_throw_your_opponent_has_disabled_chat">Your opponent has disabled chat</string>
+
+</resources>

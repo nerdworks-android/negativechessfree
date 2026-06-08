@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Negative Chess</string>
+    <string name="hello_world">Hello world!</string>
+    <string name="call_flow">Call Flow:</string>
+
+    <string name="title_activity_scores">Scores</string>
+    <string name="title_activity_settings">Settings</string>
+
+    <string name="invite_friend">Invite Friend</string>
+    <string name="invite_friend_or_find_player">Invite friend or find player?</string>
+    <string name="select_online_opponent">Select Online Opponent</string>
+    <string name="find_player">Find Player</string>
+    <string name="leave">Leave</string>
+
+    <string name="test">test\ntest</string>
+    <string name="menu_reset_achievements_leaderboards">Reset Achievements/Leaderboards</string>
+    <string name="menu_shop">Shop</string>
+    <string name="menu_statistics">Statistics</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_achievements">Achievements</string>
+    <string name="menu_leaderboards">Leaderboards</string>
+    <string name="menu_tutorial">Tutorial</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_sign_out">Sign Out</string>
+    <string name="menu_sign_in">Sign In</string>
+    <string name="menu_exit">Exit</string>
+
+    <string name="tutorial_lesson">Tutorial Lesson</string>
+    <string name="tutorial_completed">Tutorial completed</string>
+
+    <string name="user_has_been_signed_out">Disconnected from Google Play Games</string>
+
+    <string name="text_start_button">Start</string>
+    <string name="title_activity_create_profile">CreateProfileActivity</string>
+    <string name="title_activity_tutorial">TutorialActivity</string>
+    <string name="buttonTextPlayComputer">vs Computer</string>
+    <string name="buttonTextPlayTournament">Tournament</string>
+    <string name="buttonTextPlayOnlineOpponent">Online Opponent</string>
+    <string name="buttonTextPlayOnlineTournament">Online Tournament</string>
+    <string name="buttonTextAchievements">ACHIEVEMENTS</string>
+    
+    
+    <string name="buttonTextPlayMenu">PLAY MENU</string>
+    <string name="buttonTextTournamentMenu">SELECT ROOM</string>
+    <string name="buttonTextShopMenu">CHESS SHOP</string>
+    <string name="buttonTextPlay">PLAY</string>
+    <string name="buttonTextPlayOffline">PLAY OFFLINE</string>
+    <string name="buttonTextPlayOnline">PLAY ONLINE</string>
+    <string name="buttonTextScores">STATISTICS</string>
+    <string name="buttonTextStatistics">Statistics</string>
+    <string name="buttonTextMainMenu">Main Menu</string>
+    <string name="buttonTextClearScores">RESET SCORES</string>
+    <string name="buttonTextBackToGame">BACK TO GAME</string>
+    <string name="buttonTextSettings">SETTINGS</string>
+    <string name="buttonTextCreateProfile">CREATE PROFILE</string>
+    <string name="buttonTextSignIn">PLAY ONLINE</string>
+    <string name="buttonTextShop">SHOP</string>
+    <string name="buttonTextLearn">LEARN</string>
+
+
+    <string name="Yes">Yes</string>
+    <string name="No">No</string>
+    <string name="MaybeLater">Maybe Later</string>
+    <string name="takeMeToWikipedia">Go To Wikipedia</string>
+    <string name="getHelpFromDeveloper">Email Developer</string>
+    <string name="returnToGame">Return To Game</string>
+    <string name="resumeTutorial">Resume Tutorial</string>
+    <string name="Accept">Accept</string>
+    <string name="Decline">Decline</string>
+
+    <string name="notYet">Not Yet</string>
+    <string name="Next">Next</string>
+    <string name="Previous">Previous</string>
+
+    <string name="OK">OK</string>
+    <string name="ask_user_if_abandon_game">You will need to resign to leave the game at this stage.\n\nResign now?</string>
+    <string name="ask_user_if_abandon_game_for_draw">Abandon game and declare draw?</string>
+
+    <string name="ask_user_if_abandon_practice_game">Abandon game?\n\nYou will not receive the 50 coin bonus</string>
+
+    <string name="buttonTextLEARNTOPLAY">LEARN</string>
+    <string name="buttonTextGameTitle">NEGATIVE CH3SS</string>
+    <string name="buttonTextPlayerStats">PLAYER STATS</string>
+    <string name="buttonTextHelp">Rules and FAQ</string>
+
+
+    <string name="buttonTextNUMPLAYERS">NUMBER OF PLAYERS</string>
+    <string name="buttonTextPIECES">PIECES</string>
+    <string name="buttonTextDIFFICULTY">DIFFICULTY</string>
+
+    <string name="cool">Cool!</string>
+    <string name="rematch">Re-Match</string>
+    <string name="play_again">Play Again</string>
+    <string name="play_again_q">Play Again?</string>
+
+    <string name="titleTournament8Player">Tournament Home</string>
+    <string name="titleTournament2Player">MATCHUP</string>
+    
+    <string name="Level1">LEVEL 1</string>
+    <string name="Level2">LEVEL 2</string>
+    <string name="Level3">LEVEL 3</string>
+     
+    <string name="clearLogButton">Clear Log</string>
+    <string name="callFlowTextView"></string>
+    <string name="timerTxtView"></string>
+    <string name="spaceCreator"></string>
+    <string name="debugTextView"></string>
+
+    <string name="youWonTheTournament">You won the tournament !</string>
+
+
+    <string name="goodLuck">Good Luck</string>
+    <string name="blankText"></string>
+    <string name="lose_to_win">Lose all your pieces to win</string>
+    <string name="mainButtonPlayerStatsInitialText">Coins\nRating vs Computer\nOnline Rating</string>
+    <string name="mainButtonPlayerStatsInitialNumbers">2000\n599 (Beginner)\n599 (Beginner)</string>
+
+
+    <string name="cannotResolveConnectionFailure">Cannot resolve connection failure</string>
+    <string name="noConnection">No internet connection, or missing google play services</string>
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="requestSignIn">Sign in to Google Play Games and enjoy more features of the game\n
+         - Online gaming\n
+         - Pursue Achievements\n
+         - Track Leaderboards\n\n
+        Sign in?</string>
+
+    <string name="requestSignInAchievements">Achievements are tracked with your Google Play Games account. Connect Now?</string>
+    <string name="requestSignInLeaderboards">Leaderboards are tracked with your Google Play Games account. Connect Now?</string>
+    <string name="requestSignInOnlineOpponentButtonFirstTime">We use Google\'s game servers for online gameplay, this requires sign in to Google Play Games.
+        \n\nSign in?</string>
+    <string name="requestSignInOnlineOpponentButtonSecondTime">We use Google\'s game servers for online gameplay, this requires sign in to Google Play Games.
+        \n\nWe do not share your profile information with anyone.
+        \n\nWe do not post anything to your Google+ activity.
+        \n\nSign in?</string>
+
+    <string name="insufficient_coins">You do not have sufficient coins</string>
+    <string name="insufficient_coins_button_positive">Buy Coins</string>
+    <string name="insufficient_coins_button_negative">Play Practice Game\n(earn 50 coins)</string>
+
+
+    <string name="playPracticeGame">Play practice game?</string>
+    <string name="finish">Finish</string>
+    <string name="playNext">Play Next</string>
+    <string name="noResponseOpponent">We are having trouble getting a response from your opponent. Would you like to continue to wait?</string>
+
+    <string name="tutorial_msg_top_lesson_00">Opponent\'s pieces are on this side</string>
+    <string name="tutorial_msg_bottom_lesson_00">Your pieces are on this side.\n\nTouch one of your pieces to proceed</string>
+    <string name="tutorial_msg_bottom_lesson_01">Goal: Move one of your pieces\n\nOnly pieces marked green have a valid move</string>
+    <string name="tutorial_msg_bottom_lesson_02">Very good\n\nMove selected piece to a blue square</string>
+    <string name="tutorial_msg_bottom_lesson_03">Good job\n\nNew Goal: Move one more piece\n\nOnly pieces marked green can be moved</string>
+    <string name="tutorial_msg_bottom_lesson_04_06">Very good\n\nMove selected piece to a blue square</string>
+    <string name="tutorial_msg_bottom_lesson_05">You are a pro !\n\nNew Goal: Move one more piece\n\nOnly pieces marked green can be moved</string>
+    <string name="tutorial_msg_bottom_lesson_07">Very nice !\n\nNew Goal: Attack opponent\'s piece\n\nFirst select one of your pieces</string>
+    <string name="tutorial_msg_bottom_lesson_08">\nCapture your opponent\'s piece on the red square\n\nIn this move, you do not have the freedom to place your piece anywhere, you MUST capture the opponent\'s piece</string>
+    <string name="tutorial_msg_bottom_lesson_09">Very good\n\nTouch anywhere on the chessboard to proceed</string>
+    <string name="tutorial_msg_bottom_lesson_10_11">New Goal: Get your rook captured and win the game\n\nRemember that in this game, you must LOSE all your pieces to win the game</string>
+    <string name="tutorial_msg_bottom_lesson_10_11_user_trouble">Place the BLACK ROOK on a square where it will get captured by the WHITE ROOK</string>
+    <string name="tutorial_msg_bottom_lesson_12">Excellent, You win the game !\n\nTouch chessboard to proceed to the last lesson</string>
+    <string name="tutorial_msg_bottom_lesson_complete">Tutorial Complete !</string>
+    <string name="tutorial_msg_play_practice_game">Play a practice game?</string>
+
+    <string name="opponent_left">Opponent left the game</string>
+    <string name="msg_left_the_game">left the game</string>
+    <string name="msg_requesting_rematch">Requested Rematch...</string>
+    <string name="msg_not_your_turn">Not your turn</string>
+    <string name="msg_capturing_is_compulsory">Capturing is compulsory</string>
+    <string name="msg_you_can_only_move_white_pieces">You can only move WHITE pieces</string>
+    <string name="msg_you_can_only_move_black_pieces">You can only move BLACK pieces</string>
+
+    <string name="msg_you_cannot_move_that_piece">You cannot move that piece\nPieces with green squares have valid moves</string>
+    <string name="msg_you_must_capture_piece">You must capture the piece on the red square</string>
+    <string name="msg_you_must_place_on_blue_square">You must place the piece on a blue square\nOr select another piece with a green square</string>
+
+    <string name="msg_game_result_blocking_lose">BLOCKING MOVE ! YOU LOSE !</string>
+    <string name="msg_game_result_blocking_win">BLOCKING MOVE ! YOU WIN !</string>
+    <string name="msg_game_result_no_more_moves_lose">NO MORE MOVES ! YOU LOSE !</string>
+    <string name="msg_game_result_no_more_moves_win">NO MORE MOVES ! YOU WIN !</string>
+    <string name="msg_game_result_lose">YOU LOSE !</string>
+    <string name="msg_game_result_win">YOU WIN !</string>
+    <string name="msg_game_result_draw">DRAW !</string>
+
+    <string name="msg_too_many_non_kill_moves_first_message">Multiple idle moves\n\nForce a draw?</string>
+    <string name="msg_too_many_non_kill_moves_second_message">Too many idle moves\n\nGame is a draw</string>
+
+    <string name="msg_online_game_search_cancelled">Online game search cancelled</string>
+
+    <string name="msg_invitation_expired">Invitation Expired</string>
+    <string name="msg_your_friend_has_cancelled_the_game">Your friend has cancelled the game</string>
+
+    <string name="msg_your_opponent_resigned">Your opponent resigned</string>
+    <string name="msg_automatch_connecting_to_server">Connecting to server..</string>
+    <string name="msg_automatch_looking_for_player">Looking for player..</string>
+    <string name="msg_automatch_creating_game_room">Creating game room..</string>
+
+    <string name="msg_automatch_found_player_creating_game">Found player. Connecting to game..</string>
+    <string name="msg_automatch_checking_connection">Verifying connection to player..</string>
+    <string name="msg_automatch_starting_game">Starting game..</string>
+
+    <string name="msg_automatch_error_lost_connection">Unexpected loss of connection\nPlease try again</string>
+    <string name="msg_automatch_error_lost_connection_try_again_q">Lost Connection\n\nTry again?</string>
+    <string name="msg_automatch_could_not_find_player">Sorry, no online players available\nPlease try again later</string>
+
+
+
+    <string name="lost_internet_during_game">Lost Internet Connection</string>
+    <string name="end_game">End game</string>
+    <string name="try_again">Try again</string>
+    <string name="cannot_reach_opponent">Cannot reach opponent, retry attempt\ </string>
+    <string name="cannot_reach_opponent_terminal_message">Cannot reach opponent. Finishing Game.</string>
+
+
+    <string name="insufficient_coins_for_online_play_fee">One time deposit of 5000 coins required for online play\n\nYou do not have sufficient coins</string>
+    <string name="buy_coins">Buy Coins</string>
+    <string name="continue_playing">Continue Playing</string>
+    <string name="request_fee_deposit_for_online_play">Make one time deposit of 5000 coins for online play?</string>
+
+    <string name="scoreTampering">Detected tampering of player stats\n\nAll stats have been reset to default</string>
+
+    <string name="totalCoins">Total Coins</string>
+    <string name="coinsWon">Coin Winnings</string>
+    <string name="offlineStats">OFFLINE STATS</string>
+    <string name="onlineStats">ONLINE STATS</string>
+    <string name="rank">Rank</string>
+    <string name="rating">Rating</string>
+    <string name="title">Title</string>
+    <string name="gamesPlayed">Games Played</string>
+    <string name="wins">Wins</string>
+    <string name="losses">Losses</string>
+    <string name="draws">Draws</string>
+
+
+    <string name="HELP">HELP</string>
+    <string name="MAIN">MAIN</string>
+    <string name="SHOP">SHOP</string>
+    <string name="SCORES">SCORES</string>
+    <string name="Settings">Settings</string>
+    <string name="Achievements">Achievements</string>
+    <string name="Leaderboards">Leaderboards</string>
+    <string name="QuickGame">vs Computer</string>
+    <string name="Tournament">Tournament</string>
+    <string name="OnlineOpponent">Online Opponent</string>
+    <string name="entryAndPrize">Entry Prize</string>
+
+
+
+    <string name="hint_01">Lose all your pieces to win</string>
+    <string name="hint_02">This is a game of reverse chess</string>
+
+    <string-array name="drawer_list_items_sign_in">
+        <item>Settings</item>
+        <item>Shop</item>
+        <item>Achievements</item>
+        <item>Leaderboards</item>
+        <item>Tutorial</item>
+        <item>Sign In</item>
+        <item>Exit</item>
+        <item>RstAchvmtsLdrBrds</item>
+    </string-array>
+
+    <string-array name="drawer_list_items_sign_out">
+        <item>Settings</item>
+        <item>Shop</item>
+        <item>Achievements</item>
+        <item>Leaderboards</item>
+        <item>Tutorial</item>
+        <item>Sign Out</item>
+        <item>Exit</item>
+        <item>RstAchvmtsLdrBrds</item>
+    </string-array>
+
+    <string name="title_activity_tutorial_activity_v2">TutorialActivity_v2</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
+    <string name="title_activity_tutorial_activity__v2">TutorialActivity_V2</string>
+</resources>

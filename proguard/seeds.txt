@@ -1,0 +1,808 @@
+android.support.v4.app.BackStackState
+android.support.v4.app.BackStackState: android.os.Parcelable$Creator CREATOR
+android.support.v4.app.Fragment$SavedState
+android.support.v4.app.Fragment$SavedState: android.os.Parcelable$Creator CREATOR
+android.support.v4.app.FragmentActivity: FragmentActivity()
+android.support.v4.app.FragmentManagerState
+android.support.v4.app.FragmentManagerState: android.os.Parcelable$Creator CREATOR
+android.support.v4.app.FragmentState
+android.support.v4.app.FragmentState: android.os.Parcelable$Creator CREATOR
+android.support.v4.app.FragmentTabHost: void setOnTabChangedListener(android.widget.TabHost$OnTabChangeListener)
+android.support.v4.app.FragmentTabHost$SavedState
+android.support.v4.app.FragmentTabHost$SavedState: android.os.Parcelable$Creator CREATOR
+android.support.v4.content.ModernAsyncTask$Status: android.support.v4.content.ModernAsyncTask$Status[] values()
+android.support.v4.content.ModernAsyncTask$Status: android.support.v4.content.ModernAsyncTask$Status valueOf(java.lang.String)
+android.support.v4.view.PagerTabStrip: void setTabIndicatorColor(int)
+android.support.v4.view.PagerTabStrip: void setTabIndicatorColorResource(int)
+android.support.v4.view.PagerTabStrip: int getTabIndicatorColor()
+android.support.v4.view.PagerTabStrip: void setTextSpacing(int)
+android.support.v4.view.PagerTabStrip: void setBackgroundDrawable(android.graphics.drawable.Drawable)
+android.support.v4.view.PagerTabStrip: void setBackgroundColor(int)
+android.support.v4.view.PagerTabStrip: void setBackgroundResource(int)
+android.support.v4.view.PagerTabStrip: void setDrawFullUnderline(boolean)
+android.support.v4.view.PagerTabStrip: boolean getDrawFullUnderline()
+android.support.v4.view.PagerTabStrip: int getMinHeight()
+android.support.v4.view.PagerTitleStrip: void setSingleLineAllCaps(android.widget.TextView)
+android.support.v4.view.PagerTitleStrip: void setTextSpacing(int)
+android.support.v4.view.PagerTitleStrip: int getTextSpacing()
+android.support.v4.view.PagerTitleStrip: void setNonPrimaryAlpha(float)
+android.support.v4.view.PagerTitleStrip: void setTextColor(int)
+android.support.v4.view.PagerTitleStrip: void setGravity(int)
+android.support.v4.view.PagerTitleStrip: int getMinHeight()
+android.support.v4.view.ViewPager: void setScrollState(int)
+android.support.v4.view.ViewPager: void setAdapter(android.support.v4.view.PagerAdapter)
+android.support.v4.view.ViewPager: android.support.v4.view.PagerAdapter getAdapter()
+android.support.v4.view.ViewPager: void setOnAdapterChangeListener(android.support.v4.view.ViewPager$OnAdapterChangeListener)
+android.support.v4.view.ViewPager: void setCurrentItem(int)
+android.support.v4.view.ViewPager: int getCurrentItem()
+android.support.v4.view.ViewPager: void setOnPageChangeListener(android.support.v4.view.ViewPager$OnPageChangeListener)
+android.support.v4.view.ViewPager: void setChildrenDrawingOrderEnabledCompat(boolean)
+android.support.v4.view.ViewPager: int getOffscreenPageLimit()
+android.support.v4.view.ViewPager: void setOffscreenPageLimit(int)
+android.support.v4.view.ViewPager: void setPageMargin(int)
+android.support.v4.view.ViewPager: int getPageMargin()
+android.support.v4.view.ViewPager: void setPageMarginDrawable(android.graphics.drawable.Drawable)
+android.support.v4.view.ViewPager: void setPageMarginDrawable(int)
+android.support.v4.view.ViewPager: void setScrollingCacheEnabled(boolean)
+android.support.v4.view.ViewPager$SavedState
+android.support.v4.view.ViewPager$SavedState: android.os.Parcelable$Creator CREATOR
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int adSize
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int adSizes
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int adUnitId
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int cameraBearing
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int cameraTargetLat
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int cameraTargetLng
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int cameraTilt
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int cameraZoom
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int mapType
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int uiCompass
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int uiRotateGestures
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int uiScrollGestures
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int uiTiltGestures
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int uiZoomControls
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int uiZoomGestures
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int useViewLifecycle
+appinventor.ai_ketanh.NegativeChessFree.R$attr: int zOrderOnTop
+appinventor.ai_ketanh.NegativeChessFree.R$color: int blue
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_action_bar_splitter
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_dark_text_default
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_dark_text_disabled
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_dark_text_focused
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_dark_text_pressed
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_default_background
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_light_text_default
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_light_text_disabled
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_light_text_focused
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_light_text_pressed
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_text_dark
+appinventor.ai_ketanh.NegativeChessFree.R$color: int common_signin_btn_text_light
+appinventor.ai_ketanh.NegativeChessFree.R$color: int white
+appinventor.ai_ketanh.NegativeChessFree.R$color: int yellow
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int background3
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int background30
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_disabled_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_disabled_focus_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_disabled_focus_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_disabled_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_focus_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_focus_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_normal_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_normal_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_pressed_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_icon_pressed_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_disabled_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_disabled_focus_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_disabled_focus_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_disabled_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_focus_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_focus_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_normal_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_normal_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_pressed_dark
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int common_signin_btn_text_pressed_light
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int ic_launcher
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int ic_plusone_medium_off_client
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int ic_plusone_small_off_client
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int ic_plusone_standard_off_client
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int ic_plusone_tall_off_client
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int matlabchessboard19
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_bb
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_bh
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_bk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_bp
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_bq
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_br
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_wb
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_wh
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_wp
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_wq
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set1_wr
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_bb
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_bh
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_bk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_bp
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_bq
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_br
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_wb
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_wh
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_wp
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_wq
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set2_wr
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_bb
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_bh
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_bk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_bp
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_bq
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_br
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_wb
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_wh
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_wp
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_wq
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int set3_wr
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int settings_selected_set1_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int settings_selected_set2_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int settings_selected_set3_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int settings_set1_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int settings_set2_wk
+appinventor.ai_ketanh.NegativeChessFree.R$drawable: int settings_set3_wk
+appinventor.ai_ketanh.NegativeChessFree.R$id: int ad
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonBACKTOGAME
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonCLEARSCORES
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonGameTitle
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonLEARNTOPLAY
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonLevel1
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonLevel2
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonLevel3
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonPIECESSet1
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonPIECESSet2
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonPIECESSet3
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonSCORES
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonSETTINGS
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonSTART
+appinventor.ai_ketanh.NegativeChessFree.R$id: int buttonSettingsTitle
+appinventor.ai_ketanh.NegativeChessFree.R$id: int call_flow
+appinventor.ai_ketanh.NegativeChessFree.R$id: int chess_board
+appinventor.ai_ketanh.NegativeChessFree.R$id: int countdown_timer_view
+appinventor.ai_ketanh.NegativeChessFree.R$id: int gameDebugLayout
+appinventor.ai_ketanh.NegativeChessFree.R$id: int gameLayout
+appinventor.ai_ketanh.NegativeChessFree.R$id: int gameProgressDialog
+appinventor.ai_ketanh.NegativeChessFree.R$id: int gameProgressLayout
+appinventor.ai_ketanh.NegativeChessFree.R$id: int gameScreenButtons
+appinventor.ai_ketanh.NegativeChessFree.R$id: int hybrid
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonAchievements
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonGameTitle
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonOptions
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonPlay1On1
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonPlayCup
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonPractice
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonScores
+appinventor.ai_ketanh.NegativeChessFree.R$id: int mainButtonSignIn
+appinventor.ai_ketanh.NegativeChessFree.R$id: int main_call_flow
+appinventor.ai_ketanh.NegativeChessFree.R$id: int main_gameDebugLayout
+appinventor.ai_ketanh.NegativeChessFree.R$id: int main_gameLayout
+appinventor.ai_ketanh.NegativeChessFree.R$id: int main_gameScreenButtons
+appinventor.ai_ketanh.NegativeChessFree.R$id: int main_separator
+appinventor.ai_ketanh.NegativeChessFree.R$id: int main_text_debug
+appinventor.ai_ketanh.NegativeChessFree.R$id: int menu_settings
+appinventor.ai_ketanh.NegativeChessFree.R$id: int none
+appinventor.ai_ketanh.NegativeChessFree.R$id: int normal
+appinventor.ai_ketanh.NegativeChessFree.R$id: int progressTextView
+appinventor.ai_ketanh.NegativeChessFree.R$id: int satellite
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresCallFlow
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDebugText
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayArea
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayAreaRatings
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayCategory
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayLevel
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayLosses
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayRatingSystem1
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayRatingSystem2
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayScore
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayStalemates
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresDisplayWins
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresLayout
+appinventor.ai_ketanh.NegativeChessFree.R$id: int scoresScreenButtons
+appinventor.ai_ketanh.NegativeChessFree.R$id: int separator
+appinventor.ai_ketanh.NegativeChessFree.R$id: int separator2
+appinventor.ai_ketanh.NegativeChessFree.R$id: int settingsNUMPLAYERSExpand
+appinventor.ai_ketanh.NegativeChessFree.R$id: int settingsScreenButtons
+appinventor.ai_ketanh.NegativeChessFree.R$id: int terrain
+appinventor.ai_ketanh.NegativeChessFree.R$id: int text_debug
+appinventor.ai_ketanh.NegativeChessFree.R$id: int view_winner
+appinventor.ai_ketanh.NegativeChessFree.R$integer: int google_play_services_version
+appinventor.ai_ketanh.NegativeChessFree.R$layout: int activity_create_profile
+appinventor.ai_ketanh.NegativeChessFree.R$layout: int activity_game
+appinventor.ai_ketanh.NegativeChessFree.R$layout: int activity_main
+appinventor.ai_ketanh.NegativeChessFree.R$layout: int activity_scores
+appinventor.ai_ketanh.NegativeChessFree.R$layout: int activity_settings
+appinventor.ai_ketanh.NegativeChessFree.R$layout: int activity_tutorial
+appinventor.ai_ketanh.NegativeChessFree.R$menu: int activity_create_profile
+appinventor.ai_ketanh.NegativeChessFree.R$menu: int activity_game
+appinventor.ai_ketanh.NegativeChessFree.R$menu: int activity_main
+appinventor.ai_ketanh.NegativeChessFree.R$menu: int activity_scores
+appinventor.ai_ketanh.NegativeChessFree.R$menu: int activity_settings
+appinventor.ai_ketanh.NegativeChessFree.R$menu: int activity_tutorial
+appinventor.ai_ketanh.NegativeChessFree.R$string: int Level1
+appinventor.ai_ketanh.NegativeChessFree.R$string: int Level2
+appinventor.ai_ketanh.NegativeChessFree.R$string: int Level3
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_defeat_a_grandmaster
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_level_2_intermediate
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_level_3_grandmaster
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_level_3_intermediate
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_level_3_senior_expert
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_level_3_senior_master
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_multiplayer_grandmaster
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_play_a_game_in_level_1
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_sign_in_using_google
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_unlock_california_beachbum
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_unlock_cup_golconda_express
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_unlock_cup_langkawi_breezer
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_unlock_cup_miami_hot
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_unlock_cup_singapore_sling
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_unlock_cup_spanish_thunder
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_a_game_in_level_2
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_a_game_in_level_3
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_a_multiplayer_game
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_the_california_beachbum
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_the_golconda_masters
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_the_langkawi_breezer
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_the_miami_hot
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_the_singapore_sling
+appinventor.ai_ketanh.NegativeChessFree.R$string: int achievement_win_the_spanish_thunder
+appinventor.ai_ketanh.NegativeChessFree.R$string: int app_id
+appinventor.ai_ketanh.NegativeChessFree.R$string: int app_name
+appinventor.ai_ketanh.NegativeChessFree.R$string: int auth_client_needs_enabling_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int auth_client_needs_installation_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int auth_client_needs_update_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int auth_client_play_services_err_notification_msg
+appinventor.ai_ketanh.NegativeChessFree.R$string: int auth_client_requested_by_msg
+appinventor.ai_ketanh.NegativeChessFree.R$string: int auth_client_using_bad_version_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int blankText
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextAchievements
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextBACKTOGAME
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextCLEARSCORES
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextCREATEPROFILE
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextDIFFICULTY
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextGameTitle
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextLEARNTOPLAY
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextNUMPLAYERS
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextOptions
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextPIECES
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextPlay1On1
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextPlayCup
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextPractice
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextSCORES
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextSETTINGS
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextSTART
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextScores
+appinventor.ai_ketanh.NegativeChessFree.R$string: int buttonTextSignIn
+appinventor.ai_ketanh.NegativeChessFree.R$string: int callFlowTextView
+appinventor.ai_ketanh.NegativeChessFree.R$string: int call_flow
+appinventor.ai_ketanh.NegativeChessFree.R$string: int clearLogButton
+appinventor.ai_ketanh.NegativeChessFree.R$string: int client_reconnect_required
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_enable_button
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_enable_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_enable_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_install_button
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_install_text_phone
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_install_text_tablet
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_install_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_invalid_account_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_invalid_account_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_network_error_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_network_error_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_unknown_issue
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_unsupported_date_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_unsupported_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_unsupported_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_update_button
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_update_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_google_play_services_update_title
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_signin_button_text
+appinventor.ai_ketanh.NegativeChessFree.R$string: int common_signin_button_text_long
+appinventor.ai_ketanh.NegativeChessFree.R$string: int debugTextView
+appinventor.ai_ketanh.NegativeChessFree.R$string: int gamehelper_app_misconfigured
+appinventor.ai_ketanh.NegativeChessFree.R$string: int gamehelper_license_failed
+appinventor.ai_ketanh.NegativeChessFree.R$string: int gamehelper_sign_in_failed
+appinventor.ai_ketanh.NegativeChessFree.R$string: int gamehelper_unknown_error
+appinventor.ai_ketanh.NegativeChessFree.R$string: int hello_world
+appinventor.ai_ketanh.NegativeChessFree.R$string: int internal_error
+appinventor.ai_ketanh.NegativeChessFree.R$string: int leaderboard_100k_coin_lord
+appinventor.ai_ketanh.NegativeChessFree.R$string: int leaderboard_1m_coin_lord
+appinventor.ai_ketanh.NegativeChessFree.R$string: int leaderboard_score_masters
+appinventor.ai_ketanh.NegativeChessFree.R$string: int match_error_already_rematched
+appinventor.ai_ketanh.NegativeChessFree.R$string: int match_error_inactive_match
+appinventor.ai_ketanh.NegativeChessFree.R$string: int match_error_locally_modified
+appinventor.ai_ketanh.NegativeChessFree.R$string: int menu_settings
+appinventor.ai_ketanh.NegativeChessFree.R$string: int network_error_operation_failed
+appinventor.ai_ketanh.NegativeChessFree.R$string: int spaceCreator
+appinventor.ai_ketanh.NegativeChessFree.R$string: int status_multiplayer_error_not_trusted_tester
+appinventor.ai_ketanh.NegativeChessFree.R$string: int text_start_button
+appinventor.ai_ketanh.NegativeChessFree.R$string: int timerTxtView
+appinventor.ai_ketanh.NegativeChessFree.R$string: int title_activity_create_profile
+appinventor.ai_ketanh.NegativeChessFree.R$string: int title_activity_game
+appinventor.ai_ketanh.NegativeChessFree.R$string: int title_activity_scores
+appinventor.ai_ketanh.NegativeChessFree.R$string: int title_activity_settings
+appinventor.ai_ketanh.NegativeChessFree.R$string: int title_activity_tutorial
+appinventor.ai_ketanh.NegativeChessFree.R$string: int unexpected_status
+appinventor.ai_ketanh.NegativeChessFree.R$style: int AppBaseTheme
+appinventor.ai_ketanh.NegativeChessFree.R$style: int AppTheme
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int[] AdsAttrs
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int AdsAttrs_adSize
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int AdsAttrs_adSizes
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int AdsAttrs_adUnitId
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int[] MapAttrs
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_cameraBearing
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_cameraTargetLat
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_cameraTargetLng
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_cameraTilt
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_cameraZoom
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_mapType
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_uiCompass
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_uiRotateGestures
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_uiScrollGestures
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_uiTiltGestures
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_uiZoomControls
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_uiZoomGestures
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_useViewLifecycle
+appinventor.ai_ketanh.NegativeChessFree.R$styleable: int MapAttrs_zOrderOnTop
+com.google.ads.AdRequest$ErrorCode: com.google.ads.AdRequest$ErrorCode[] values()
+com.google.ads.AdRequest$ErrorCode: com.google.ads.AdRequest$ErrorCode valueOf(java.lang.String)
+com.google.ads.AdRequest$Gender: com.google.ads.AdRequest$Gender[] values()
+com.google.ads.AdRequest$Gender: com.google.ads.AdRequest$Gender valueOf(java.lang.String)
+com.google.android.gms.R$attr: int adSize
+com.google.android.gms.R$attr: int adSizes
+com.google.android.gms.R$attr: int adUnitId
+com.google.android.gms.R$attr: int cameraBearing
+com.google.android.gms.R$attr: int cameraTargetLat
+com.google.android.gms.R$attr: int cameraTargetLng
+com.google.android.gms.R$attr: int cameraTilt
+com.google.android.gms.R$attr: int cameraZoom
+com.google.android.gms.R$attr: int mapType
+com.google.android.gms.R$attr: int uiCompass
+com.google.android.gms.R$attr: int uiRotateGestures
+com.google.android.gms.R$attr: int uiScrollGestures
+com.google.android.gms.R$attr: int uiTiltGestures
+com.google.android.gms.R$attr: int uiZoomControls
+com.google.android.gms.R$attr: int uiZoomGestures
+com.google.android.gms.R$attr: int useViewLifecycle
+com.google.android.gms.R$attr: int zOrderOnTop
+com.google.android.gms.R$color: int common_action_bar_splitter
+com.google.android.gms.R$color: int common_signin_btn_dark_text_default
+com.google.android.gms.R$color: int common_signin_btn_dark_text_disabled
+com.google.android.gms.R$color: int common_signin_btn_dark_text_focused
+com.google.android.gms.R$color: int common_signin_btn_dark_text_pressed
+com.google.android.gms.R$color: int common_signin_btn_default_background
+com.google.android.gms.R$color: int common_signin_btn_light_text_default
+com.google.android.gms.R$color: int common_signin_btn_light_text_disabled
+com.google.android.gms.R$color: int common_signin_btn_light_text_focused
+com.google.android.gms.R$color: int common_signin_btn_light_text_pressed
+com.google.android.gms.R$color: int common_signin_btn_text_dark
+com.google.android.gms.R$color: int common_signin_btn_text_light
+com.google.android.gms.R$drawable: int common_signin_btn_icon_dark
+com.google.android.gms.R$drawable: int common_signin_btn_icon_disabled_dark
+com.google.android.gms.R$drawable: int common_signin_btn_icon_disabled_focus_dark
+com.google.android.gms.R$drawable: int common_signin_btn_icon_disabled_focus_light
+com.google.android.gms.R$drawable: int common_signin_btn_icon_disabled_light
+com.google.android.gms.R$drawable: int common_signin_btn_icon_focus_dark
+com.google.android.gms.R$drawable: int common_signin_btn_icon_focus_light
+com.google.android.gms.R$drawable: int common_signin_btn_icon_light
+com.google.android.gms.R$drawable: int common_signin_btn_icon_normal_dark
+com.google.android.gms.R$drawable: int common_signin_btn_icon_normal_light
+com.google.android.gms.R$drawable: int common_signin_btn_icon_pressed_dark
+com.google.android.gms.R$drawable: int common_signin_btn_icon_pressed_light
+com.google.android.gms.R$drawable: int common_signin_btn_text_dark
+com.google.android.gms.R$drawable: int common_signin_btn_text_disabled_dark
+com.google.android.gms.R$drawable: int common_signin_btn_text_disabled_focus_dark
+com.google.android.gms.R$drawable: int common_signin_btn_text_disabled_focus_light
+com.google.android.gms.R$drawable: int common_signin_btn_text_disabled_light
+com.google.android.gms.R$drawable: int common_signin_btn_text_focus_dark
+com.google.android.gms.R$drawable: int common_signin_btn_text_focus_light
+com.google.android.gms.R$drawable: int common_signin_btn_text_light
+com.google.android.gms.R$drawable: int common_signin_btn_text_normal_dark
+com.google.android.gms.R$drawable: int common_signin_btn_text_normal_light
+com.google.android.gms.R$drawable: int common_signin_btn_text_pressed_dark
+com.google.android.gms.R$drawable: int common_signin_btn_text_pressed_light
+com.google.android.gms.R$drawable: int ic_plusone_medium_off_client
+com.google.android.gms.R$drawable: int ic_plusone_small_off_client
+com.google.android.gms.R$drawable: int ic_plusone_standard_off_client
+com.google.android.gms.R$drawable: int ic_plusone_tall_off_client
+com.google.android.gms.R$id: int hybrid
+com.google.android.gms.R$id: int none
+com.google.android.gms.R$id: int normal
+com.google.android.gms.R$id: int satellite
+com.google.android.gms.R$id: int terrain
+com.google.android.gms.R$integer: int google_play_services_version
+com.google.android.gms.R$string: int auth_client_needs_enabling_title
+com.google.android.gms.R$string: int auth_client_needs_installation_title
+com.google.android.gms.R$string: int auth_client_needs_update_title
+com.google.android.gms.R$string: int auth_client_play_services_err_notification_msg
+com.google.android.gms.R$string: int auth_client_requested_by_msg
+com.google.android.gms.R$string: int auth_client_using_bad_version_title
+com.google.android.gms.R$string: int common_google_play_services_enable_button
+com.google.android.gms.R$string: int common_google_play_services_enable_text
+com.google.android.gms.R$string: int common_google_play_services_enable_title
+com.google.android.gms.R$string: int common_google_play_services_install_button
+com.google.android.gms.R$string: int common_google_play_services_install_text_phone
+com.google.android.gms.R$string: int common_google_play_services_install_text_tablet
+com.google.android.gms.R$string: int common_google_play_services_install_title
+com.google.android.gms.R$string: int common_google_play_services_invalid_account_text
+com.google.android.gms.R$string: int common_google_play_services_invalid_account_title
+com.google.android.gms.R$string: int common_google_play_services_network_error_text
+com.google.android.gms.R$string: int common_google_play_services_network_error_title
+com.google.android.gms.R$string: int common_google_play_services_unknown_issue
+com.google.android.gms.R$string: int common_google_play_services_unsupported_date_text
+com.google.android.gms.R$string: int common_google_play_services_unsupported_text
+com.google.android.gms.R$string: int common_google_play_services_unsupported_title
+com.google.android.gms.R$string: int common_google_play_services_update_button
+com.google.android.gms.R$string: int common_google_play_services_update_text
+com.google.android.gms.R$string: int common_google_play_services_update_title
+com.google.android.gms.R$string: int common_signin_button_text
+com.google.android.gms.R$string: int common_signin_button_text_long
+com.google.android.gms.R$styleable: int[] AdsAttrs
+com.google.android.gms.R$styleable: int AdsAttrs_adSize
+com.google.android.gms.R$styleable: int AdsAttrs_adSizes
+com.google.android.gms.R$styleable: int AdsAttrs_adUnitId
+com.google.android.gms.R$styleable: int[] MapAttrs
+com.google.android.gms.R$styleable: int MapAttrs_cameraBearing
+com.google.android.gms.R$styleable: int MapAttrs_cameraTargetLat
+com.google.android.gms.R$styleable: int MapAttrs_cameraTargetLng
+com.google.android.gms.R$styleable: int MapAttrs_cameraTilt
+com.google.android.gms.R$styleable: int MapAttrs_cameraZoom
+com.google.android.gms.R$styleable: int MapAttrs_mapType
+com.google.android.gms.R$styleable: int MapAttrs_uiCompass
+com.google.android.gms.R$styleable: int MapAttrs_uiRotateGestures
+com.google.android.gms.R$styleable: int MapAttrs_uiScrollGestures
+com.google.android.gms.R$styleable: int MapAttrs_uiTiltGestures
+com.google.android.gms.R$styleable: int MapAttrs_uiZoomControls
+com.google.android.gms.R$styleable: int MapAttrs_uiZoomGestures
+com.google.android.gms.R$styleable: int MapAttrs_useViewLifecycle
+com.google.android.gms.R$styleable: int MapAttrs_zOrderOnTop
+com.google.android.gms.ads.AdActivity
+com.google.android.gms.ads.AdActivity: AdActivity()
+com.google.android.gms.ads.AdView
+com.google.android.gms.ads.AdView: AdView(android.content.Context)
+com.google.android.gms.ads.AdView: AdView(android.content.Context,android.util.AttributeSet)
+com.google.android.gms.ads.AdView: AdView(android.content.Context,android.util.AttributeSet,int)
+com.google.android.gms.ads.AdView: com.google.android.gms.ads.AdListener getAdListener()
+com.google.android.gms.ads.AdView: com.google.android.gms.ads.AdSize getAdSize()
+com.google.android.gms.ads.AdView: java.lang.String getAdUnitId()
+com.google.android.gms.ads.AdView: void setAdListener(com.google.android.gms.ads.AdListener)
+com.google.android.gms.ads.AdView: void setAdSize(com.google.android.gms.ads.AdSize)
+com.google.android.gms.ads.AdView: void setAdUnitId(java.lang.String)
+com.google.android.gms.ads.doubleclick.PublisherAdView: com.google.android.gms.ads.AdListener getAdListener()
+com.google.android.gms.ads.doubleclick.PublisherAdView: com.google.android.gms.ads.AdSize getAdSize()
+com.google.android.gms.ads.doubleclick.PublisherAdView: com.google.android.gms.ads.AdSize[] getAdSizes()
+com.google.android.gms.ads.doubleclick.PublisherAdView: java.lang.String getAdUnitId()
+com.google.android.gms.ads.doubleclick.PublisherAdView: com.google.android.gms.ads.doubleclick.AppEventListener getAppEventListener()
+com.google.android.gms.ads.doubleclick.PublisherAdView: void setAdListener(com.google.android.gms.ads.AdListener)
+com.google.android.gms.ads.doubleclick.PublisherAdView: void setAdSizes(com.google.android.gms.ads.AdSize[])
+com.google.android.gms.ads.doubleclick.PublisherAdView: void setAdUnitId(java.lang.String)
+com.google.android.gms.ads.doubleclick.PublisherAdView: void setAppEventListener(com.google.android.gms.ads.doubleclick.AppEventListener)
+com.google.android.gms.ads.search.SearchAdView: com.google.android.gms.ads.AdListener getAdListener()
+com.google.android.gms.ads.search.SearchAdView: com.google.android.gms.ads.AdSize getAdSize()
+com.google.android.gms.ads.search.SearchAdView: java.lang.String getAdUnitId()
+com.google.android.gms.ads.search.SearchAdView: void setAdListener(com.google.android.gms.ads.AdListener)
+com.google.android.gms.ads.search.SearchAdView: void setAdSize(com.google.android.gms.ads.AdSize)
+com.google.android.gms.ads.search.SearchAdView: void setAdUnitId(java.lang.String)
+com.google.android.gms.common.SignInButton: void setSize(int)
+com.google.android.gms.common.SignInButton: void setColorScheme(int)
+com.google.android.gms.common.SignInButton: void setOnClickListener(android.view.View$OnClickListener)
+com.google.android.gms.common.SignInButton: void setEnabled(boolean)
+com.google.android.gms.common.api.Status
+com.google.android.gms.common.data.DataHolder
+com.google.android.gms.common.images.ImageManager$ImageReceiver
+com.google.android.gms.common.internal.safeparcel.SafeParcelable
+com.google.android.gms.drive.Contents
+com.google.android.gms.drive.Contents: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.DriveId
+com.google.android.gms.drive.DriveId: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.CloseContentsRequest
+com.google.android.gms.drive.internal.CloseContentsRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.CreateContentsRequest
+com.google.android.gms.drive.internal.CreateContentsRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.CreateFileIntentSenderRequest
+com.google.android.gms.drive.internal.CreateFileIntentSenderRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.CreateFileRequest
+com.google.android.gms.drive.internal.CreateFileRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.CreateFolderRequest
+com.google.android.gms.drive.internal.CreateFolderRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.GetMetadataRequest
+com.google.android.gms.drive.internal.GetMetadataRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OnContentsResponse
+com.google.android.gms.drive.internal.OnContentsResponse: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OnDownloadProgressResponse
+com.google.android.gms.drive.internal.OnDownloadProgressResponse: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OnDriveIdResponse
+com.google.android.gms.drive.internal.OnDriveIdResponse: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OnListEntriesResponse
+com.google.android.gms.drive.internal.OnListEntriesResponse: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OnMetadataResponse
+com.google.android.gms.drive.internal.OnMetadataResponse: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OpenContentsRequest
+com.google.android.gms.drive.internal.OpenContentsRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.OpenFileIntentSenderRequest
+com.google.android.gms.drive.internal.OpenFileIntentSenderRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.QueryRequest
+com.google.android.gms.drive.internal.QueryRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.internal.UpdateMetadataRequest
+com.google.android.gms.drive.internal.UpdateMetadataRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.metadata.internal.MetadataBundle
+com.google.android.gms.drive.metadata.internal.MetadataBundle: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.query.Query
+com.google.android.gms.drive.query.Query: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.query.internal.ComparisonFilter
+com.google.android.gms.drive.query.internal.FieldOnlyFilter
+com.google.android.gms.drive.query.internal.FieldOnlyFilter: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.query.internal.FilterHolder
+com.google.android.gms.drive.query.internal.FilterHolder: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.query.internal.InFilter
+com.google.android.gms.drive.query.internal.LogicalFilter
+com.google.android.gms.drive.query.internal.LogicalFilter: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.query.internal.NotFilter
+com.google.android.gms.drive.query.internal.NotFilter: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.drive.query.internal.Operator
+com.google.android.gms.drive.query.internal.Operator: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.Game
+com.google.android.gms.games.GameEntity
+com.google.android.gms.games.GameEntity: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.Player
+com.google.android.gms.games.PlayerEntity
+com.google.android.gms.games.PlayerEntity: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.b
+com.google.android.gms.games.e
+com.google.android.gms.games.multiplayer.Invitation
+com.google.android.gms.games.multiplayer.InvitationEntity
+com.google.android.gms.games.multiplayer.InvitationEntity: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.multiplayer.Participant
+com.google.android.gms.games.multiplayer.ParticipantEntity
+com.google.android.gms.games.multiplayer.ParticipantEntity: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.multiplayer.ParticipantResult
+com.google.android.gms.games.multiplayer.b
+com.google.android.gms.games.multiplayer.e
+com.google.android.gms.games.multiplayer.realtime.RealTimeMessage
+com.google.android.gms.games.multiplayer.realtime.RealTimeMessage: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.multiplayer.realtime.Room
+com.google.android.gms.games.multiplayer.realtime.RoomEntity
+com.google.android.gms.games.multiplayer.realtime.RoomEntity: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.games.multiplayer.realtime.d
+com.google.android.gms.games.multiplayer.turnbased.TurnBasedMatch
+com.google.android.gms.games.multiplayer.turnbased.TurnBasedMatchEntity
+com.google.android.gms.games.multiplayer.turnbased.a
+com.google.android.gms.internal.ai
+com.google.android.gms.internal.bj
+com.google.android.gms.internal.bm
+com.google.android.gms.internal.bz
+com.google.android.gms.internal.cb
+com.google.android.gms.internal.ct
+com.google.android.gms.internal.cv: void setContext(android.content.Context)
+com.google.android.gms.internal.dh$a
+com.google.android.gms.internal.dj
+com.google.android.gms.internal.dz
+com.google.android.gms.internal.eb
+com.google.android.gms.internal.eb$a
+com.google.android.gms.internal.ee$a
+com.google.android.gms.internal.eh
+com.google.android.gms.internal.eh$a
+com.google.android.gms.internal.eh$b
+com.google.android.gms.internal.ek
+com.google.android.gms.internal.ey
+com.google.android.gms.internal.fn
+com.google.android.gms.internal.fs
+com.google.android.gms.internal.fu
+com.google.android.gms.internal.fw
+com.google.android.gms.internal.fz
+com.google.android.gms.internal.gb
+com.google.android.gms.internal.gd
+com.google.android.gms.internal.gg
+com.google.android.gms.internal.gs
+com.google.android.gms.internal.gv
+com.google.android.gms.internal.gx
+com.google.android.gms.internal.ha
+com.google.android.gms.internal.ha$a
+com.google.android.gms.internal.ha$b
+com.google.android.gms.internal.ha$b$a
+com.google.android.gms.internal.ha$b$b
+com.google.android.gms.internal.ha$c
+com.google.android.gms.internal.ha$d
+com.google.android.gms.internal.ha$f
+com.google.android.gms.internal.ha$g
+com.google.android.gms.internal.ha$h
+com.google.android.gms.internal.v
+com.google.android.gms.internal.x
+com.google.android.gms.location.ActivityRecognitionResult
+com.google.android.gms.location.DetectedActivity
+com.google.android.gms.location.LocationRequest
+com.google.android.gms.maps.GoogleMapOptions
+com.google.android.gms.maps.MapView: com.google.android.gms.maps.GoogleMap getMap()
+com.google.android.gms.maps.model.CameraPosition
+com.google.android.gms.maps.model.CircleOptions
+com.google.android.gms.maps.model.GroundOverlayOptions
+com.google.android.gms.maps.model.LatLng
+com.google.android.gms.maps.model.LatLngBounds
+com.google.android.gms.maps.model.MarkerOptions
+com.google.android.gms.maps.model.PolygonOptions
+com.google.android.gms.maps.model.PolylineOptions
+com.google.android.gms.maps.model.Tile
+com.google.android.gms.maps.model.TileOverlayOptions
+com.google.android.gms.maps.model.VisibleRegion
+com.google.android.gms.plus.PlusOneButton: void setOnPlusOneClickListener(com.google.android.gms.plus.PlusOneButton$OnPlusOneClickListener)
+com.google.android.gms.plus.PlusOneButton: void setAnnotation(int)
+com.google.android.gms.plus.PlusOneButton: void setSize(int)
+com.google.android.gms.plus.PlusOneButtonWithPopup: void setOnClickListener(android.view.View$OnClickListener)
+com.google.android.gms.plus.PlusOneButtonWithPopup: void setAnnotation(int)
+com.google.android.gms.plus.PlusOneButtonWithPopup: void setSize(int)
+com.google.android.gms.plus.PlusOneButtonWithPopup: android.app.PendingIntent getResolution()
+com.google.android.gms.wallet.Address
+com.google.android.gms.wallet.Address: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.Cart
+com.google.android.gms.wallet.Cart: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.CountrySpecification
+com.google.android.gms.wallet.CountrySpecification: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.FullWallet
+com.google.android.gms.wallet.FullWallet: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.FullWalletRequest
+com.google.android.gms.wallet.FullWalletRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.LineItem
+com.google.android.gms.wallet.LineItem: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.LoyaltyWalletObject
+com.google.android.gms.wallet.LoyaltyWalletObject: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.MaskedWallet
+com.google.android.gms.wallet.MaskedWallet: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.MaskedWalletRequest
+com.google.android.gms.wallet.MaskedWalletRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.NotifyTransactionStatusRequest
+com.google.android.gms.wallet.NotifyTransactionStatusRequest: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.OfferWalletObject
+com.google.android.gms.wallet.OfferWalletObject: android.os.Parcelable$Creator CREATOR
+com.google.android.gms.wallet.ProxyCard
+com.google.android.gms.wallet.ProxyCard: android.os.Parcelable$Creator CREATOR
+com.google.example.games.basegameutils.BaseGameActivity: BaseGameActivity()
+com.google.example.games.basegameutils.BaseGameActivity: BaseGameActivity(int)
+com.google.example.games.basegameutils.R$attr: int adSize
+com.google.example.games.basegameutils.R$attr: int adSizes
+com.google.example.games.basegameutils.R$attr: int adUnitId
+com.google.example.games.basegameutils.R$attr: int cameraBearing
+com.google.example.games.basegameutils.R$attr: int cameraTargetLat
+com.google.example.games.basegameutils.R$attr: int cameraTargetLng
+com.google.example.games.basegameutils.R$attr: int cameraTilt
+com.google.example.games.basegameutils.R$attr: int cameraZoom
+com.google.example.games.basegameutils.R$attr: int mapType
+com.google.example.games.basegameutils.R$attr: int uiCompass
+com.google.example.games.basegameutils.R$attr: int uiRotateGestures
+com.google.example.games.basegameutils.R$attr: int uiScrollGestures
+com.google.example.games.basegameutils.R$attr: int uiTiltGestures
+com.google.example.games.basegameutils.R$attr: int uiZoomControls
+com.google.example.games.basegameutils.R$attr: int uiZoomGestures
+com.google.example.games.basegameutils.R$attr: int useViewLifecycle
+com.google.example.games.basegameutils.R$attr: int zOrderOnTop
+com.google.example.games.basegameutils.R$color: int common_action_bar_splitter
+com.google.example.games.basegameutils.R$color: int common_signin_btn_dark_text_default
+com.google.example.games.basegameutils.R$color: int common_signin_btn_dark_text_disabled
+com.google.example.games.basegameutils.R$color: int common_signin_btn_dark_text_focused
+com.google.example.games.basegameutils.R$color: int common_signin_btn_dark_text_pressed
+com.google.example.games.basegameutils.R$color: int common_signin_btn_default_background
+com.google.example.games.basegameutils.R$color: int common_signin_btn_light_text_default
+com.google.example.games.basegameutils.R$color: int common_signin_btn_light_text_disabled
+com.google.example.games.basegameutils.R$color: int common_signin_btn_light_text_focused
+com.google.example.games.basegameutils.R$color: int common_signin_btn_light_text_pressed
+com.google.example.games.basegameutils.R$color: int common_signin_btn_text_dark
+com.google.example.games.basegameutils.R$color: int common_signin_btn_text_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_disabled_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_disabled_focus_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_disabled_focus_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_disabled_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_focus_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_focus_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_normal_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_normal_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_pressed_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_icon_pressed_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_disabled_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_disabled_focus_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_disabled_focus_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_disabled_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_focus_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_focus_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_normal_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_normal_light
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_pressed_dark
+com.google.example.games.basegameutils.R$drawable: int common_signin_btn_text_pressed_light
+com.google.example.games.basegameutils.R$drawable: int ic_plusone_medium_off_client
+com.google.example.games.basegameutils.R$drawable: int ic_plusone_small_off_client
+com.google.example.games.basegameutils.R$drawable: int ic_plusone_standard_off_client
+com.google.example.games.basegameutils.R$drawable: int ic_plusone_tall_off_client
+com.google.example.games.basegameutils.R$id: int hybrid
+com.google.example.games.basegameutils.R$id: int none
+com.google.example.games.basegameutils.R$id: int normal
+com.google.example.games.basegameutils.R$id: int satellite
+com.google.example.games.basegameutils.R$id: int terrain
+com.google.example.games.basegameutils.R$integer: int google_play_services_version
+com.google.example.games.basegameutils.R$string: int auth_client_needs_enabling_title
+com.google.example.games.basegameutils.R$string: int auth_client_needs_installation_title
+com.google.example.games.basegameutils.R$string: int auth_client_needs_update_title
+com.google.example.games.basegameutils.R$string: int auth_client_play_services_err_notification_msg
+com.google.example.games.basegameutils.R$string: int auth_client_requested_by_msg
+com.google.example.games.basegameutils.R$string: int auth_client_using_bad_version_title
+com.google.example.games.basegameutils.R$string: int common_google_play_services_enable_button
+com.google.example.games.basegameutils.R$string: int common_google_play_services_enable_text
+com.google.example.games.basegameutils.R$string: int common_google_play_services_enable_title
+com.google.example.games.basegameutils.R$string: int common_google_play_services_install_button
+com.google.example.games.basegameutils.R$string: int common_google_play_services_install_text_phone
+com.google.example.games.basegameutils.R$string: int common_google_play_services_install_text_tablet
+com.google.example.games.basegameutils.R$string: int common_google_play_services_install_title
+com.google.example.games.basegameutils.R$string: int common_google_play_services_invalid_account_text
+com.google.example.games.basegameutils.R$string: int common_google_play_services_invalid_account_title
+com.google.example.games.basegameutils.R$string: int common_google_play_services_network_error_text
+com.google.example.games.basegameutils.R$string: int common_google_play_services_network_error_title
+com.google.example.games.basegameutils.R$string: int common_google_play_services_unknown_issue
+com.google.example.games.basegameutils.R$string: int common_google_play_services_unsupported_date_text
+com.google.example.games.basegameutils.R$string: int common_google_play_services_unsupported_text
+com.google.example.games.basegameutils.R$string: int common_google_play_services_unsupported_title
+com.google.example.games.basegameutils.R$string: int common_google_play_services_update_button
+com.google.example.games.basegameutils.R$string: int common_google_play_services_update_text
+com.google.example.games.basegameutils.R$string: int common_google_play_services_update_title
+com.google.example.games.basegameutils.R$string: int common_signin_button_text
+com.google.example.games.basegameutils.R$string: int common_signin_button_text_long
+com.google.example.games.basegameutils.R$string: int gamehelper_app_misconfigured
+com.google.example.games.basegameutils.R$string: int gamehelper_license_failed
+com.google.example.games.basegameutils.R$string: int gamehelper_sign_in_failed
+com.google.example.games.basegameutils.R$string: int gamehelper_unknown_error
+com.google.example.games.basegameutils.R$styleable: int[] AdsAttrs
+com.google.example.games.basegameutils.R$styleable: int AdsAttrs_adSize
+com.google.example.games.basegameutils.R$styleable: int AdsAttrs_adSizes
+com.google.example.games.basegameutils.R$styleable: int AdsAttrs_adUnitId
+com.google.example.games.basegameutils.R$styleable: int[] MapAttrs
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_cameraBearing
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_cameraTargetLat
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_cameraTargetLng
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_cameraTilt
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_cameraZoom
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_mapType
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_uiCompass
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_uiRotateGestures
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_uiScrollGestures
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_uiTiltGestures
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_uiZoomControls
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_uiZoomGestures
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_useViewLifecycle
+com.google.example.games.basegameutils.R$styleable: int MapAttrs_zOrderOnTop
+com.nerdworks.negativechessfree.ChessBoardView
+com.nerdworks.negativechessfree.ChessBoardView: ChessBoardView(android.content.Context,android.util.AttributeSet)
+com.nerdworks.negativechessfree.ChessBoardView: void setChessBoardGame(com.nerdworks.negativechessfree.Game)
+com.nerdworks.negativechessfree.ChessBoardView: void setViewDebugHandler(android.view.View)
+com.nerdworks.negativechessfree.CreateProfileActivity
+com.nerdworks.negativechessfree.CreateProfileActivity: CreateProfileActivity()
+com.nerdworks.negativechessfree.GameActivity
+com.nerdworks.negativechessfree.GameActivity: GameActivity()
+com.nerdworks.negativechessfree.GameActivity: void gameButtonOnClick(android.view.View)
+com.nerdworks.negativechessfree.MainActivity
+com.nerdworks.negativechessfree.MainActivity: MainActivity()
+com.nerdworks.negativechessfree.MainActivity: void gameButtonOnClick(android.view.View)
+com.nerdworks.negativechessfree.ScoresActivity
+com.nerdworks.negativechessfree.ScoresActivity: ScoresActivity()
+com.nerdworks.negativechessfree.ScoresActivity: void scoresButtonOnClick(android.view.View)
+com.nerdworks.negativechessfree.SettingsActivity
+com.nerdworks.negativechessfree.SettingsActivity: SettingsActivity()
+com.nerdworks.negativechessfree.SettingsActivity: void settingsButtonOnClick(android.view.View)
+com.nerdworks.negativechessfree.SettingsActivity: void settingsOnClickLevel(android.view.View)
+com.nerdworks.negativechessfree.SettingsActivity: void settingsButtonTitleOnClick(android.view.View)
+com.nerdworks.negativechessfree.TimerView
+com.nerdworks.negativechessfree.TimerView: TimerView(android.content.Context)
+com.nerdworks.negativechessfree.TimerView: TimerView(android.content.Context,android.util.AttributeSet)
+com.nerdworks.negativechessfree.TimerView: TimerView(android.content.Context,android.util.AttributeSet,int)
+com.nerdworks.negativechessfree.TutorialActivity
+com.nerdworks.negativechessfree.TutorialActivity: TutorialActivity()
+javax.annotation.meta.When: javax.annotation.meta.When[] values()
+javax.annotation.meta.When: javax.annotation.meta.When valueOf(java.lang.String)

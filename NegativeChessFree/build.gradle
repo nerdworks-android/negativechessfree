@@ -1,0 +1,79 @@
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
+
+android {
+    namespace 'appinventor.ai_ketanh.NegativeChessFree'
+    compileSdk 35
+
+    signingConfigs {
+        config {
+            keyAlias 'androidkey'
+            keyPassword 'android'
+            storeFile file('../android.keystore')
+            storePassword 'android'
+        }
+    }
+
+    defaultConfig {
+        applicationId "appinventor.ai_ketanh.NegativeChessFree"
+        minSdk 23
+        targetSdk 35
+        versionCode 55
+        versionName "4.1"
+        signingConfig signingConfigs.config
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-project.txt', 'proguard-google-api-client.txt'
+            signingConfig signingConfigs.config
+        }
+        debug {
+            signingConfig signingConfigs.config
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    sourceSets {
+        main {
+            java {
+                exclude '**/util/IabHelper.java'
+                exclude '**/util/IabResult.java'
+                exclude '**/util/IabException.java'
+                exclude '**/util/Inventory.java'
+                exclude '**/util/SkuDetails.java'
+                exclude '**/util/Purchase.java'
+                exclude '**/util/Security.java'
+            }
+            aidl { srcDirs = [] }
+        }
+    }
+}
+
+dependencies {
+    implementation files('libs/opencsv-2.3.jar')
+
+    // AndroidX — Jetifier converts any remaining support-library bytecode automatically
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.preference:preference:1.2.1'
+
+    // Firebase BOM — pins all Firebase versions together
+    implementation platform('com.google.firebase:firebase-bom:33.1.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-auth'
+
+    // Play Games Services v2 (achievements, leaderboards, sign-in)
+    implementation 'com.google.android.gms:play-services-games-v2:19.0.0'
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
+
+    // Google Play Billing Library (replaces legacy IabHelper)
+    implementation 'com.android.billingclient:billing:6.2.1'
+}

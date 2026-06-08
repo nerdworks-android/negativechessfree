@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A DrawerLayout is intended to be used as the top-level content view using match_parent for both width and height to consume the full space available. -->
+<androidx.drawerlayout.widget.DrawerLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/drawer_layout"
+	android:layout_width="fill_parent"
+	android:layout_height="match_parent">
+
+    <RelativeLayout
+		android:id="@+id/main_gameLayout"
+		android:layout_width="fill_parent"
+		android:layout_height="fill_parent"
+		android:orientation="vertical"
+		android:background="@color/backgroundGame">
+
+		<TextView
+			android:id="@+id/mainButtonGameTitle"
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:text="@string/buttonTextGameTitle"
+			android:textColor="@color/white"
+			android:layout_alignParentTop="true"
+			android:textSize="30sp"
+			android:gravity="center"
+			android:layout_marginTop="40dp"
+			android:paddingLeft="20dp"
+			android:paddingRight="20dp"
+			android:paddingTop="20dp"
+			android:paddingBottom="20dp"
+			android:background="@color/backgroundGreen"
+			android:drawableLeft="@drawable/ic_menu_white_24dp"
+			android:drawableRight="@drawable/ic_settings_white_24dp"
+			android:visibility="visible"/>
+
+		<TextView
+			android:id="@+id/mainButtonStatisticsTitle"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_alignParentTop="true"
+			android:text="@string/buttonTextStatistics"
+			android:textColor="@color/white"
+			android:textSize="30sp"
+			android:gravity="center"
+			android:layout_marginTop="40dp"
+			android:layout_marginBottom="30dp"
+			android:layout_marginLeft="20dp"
+			android:layout_marginRight="20dp"
+			android:drawableLeft="@drawable/ic_keyboard_arrow_left_white_24dp"
+			android:visibility="invisible" />
+
+		<TextView
+			android:id="@+id/mainButtonShopTitle"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_alignParentTop="true"
+			android:text="@string/buttonTextShop"
+			android:textColor="@color/white"
+			android:textSize="30sp"
+			android:gravity="center"
+			android:layout_marginTop="40dp"
+			android:layout_marginBottom="30dp"
+			android:layout_marginLeft="20dp"
+			android:layout_marginRight="20dp"
+			android:drawableLeft="@drawable/ic_keyboard_arrow_left_white_24dp"
+			android:visibility="invisible" />
+
+		<TextView
+			android:id="@+id/mainButtonHelpTitle"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_alignParentTop="true"
+			android:text="@string/buttonTextHelp"
+			android:textColor="@color/white"
+			android:textSize="30sp"
+			android:gravity="center"
+			android:layout_marginTop="40dp"
+			android:layout_marginBottom="20dp"
+			android:layout_marginLeft="20dp"
+			android:layout_marginRight="20dp"
+			android:drawableLeft="@drawable/ic_keyboard_arrow_left_white_24dp"
+			android:visibility="invisible" />
+
+
+		<RelativeLayout
+			android:id="@+id/mainRelativeLayout_Hint"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/mainButtonGameTitle"
+			android:layout_marginBottom="20dp"
+			android:layout_marginTop="20dp"
+			android:background="@color/transparent_white">
+			<TextView
+				android:id="@+id/mainButtonHint"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/lose_to_win"
+				android:textColor="@color/white"
+				android:textSize="24sp"
+				android:gravity="center_horizontal"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				/>
+		</RelativeLayout>
+
+
+			<RelativeLayout
+				android:id="@+id/mainRelativeLayout_stats"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_below="@id/mainRelativeLayout_Hint"
+				android:gravity="center">
+				<TextView
+					android:id="@+id/mainButtonPlayerStats1"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/mainButtonPlayerStatsInitialText"
+					android:textColor="@color/white"
+					android:textSize="18sp"
+					android:layout_marginTop="10dp"
+					android:layout_marginBottom="10dp"
+					android:gravity="right"
+					/>
+				<TextView
+					android:id="@+id/mainButtonPlayerStats2"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/mainButtonPlayerStatsInitialNumbers"
+					android:textColor="@color/white"
+					android:textSize="18sp"
+					android:layout_marginTop="10dp"
+					android:layout_marginBottom="10dp"
+					android:layout_marginLeft="20dp"
+					android:layout_toRightOf="@id/mainButtonPlayerStats1"
+					/>
+
+			</RelativeLayout>
+
+			<RelativeLayout
+				android:id="@+id/mainRelativeLayout_Shop"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_below="@id/mainRelativeLayout_stats"
+				android:background="@color/cream"
+				android:visibility="gone"
+				android:layout_marginTop="30dp">
+
+				<RelativeLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:id="@+id/relativeLayout_ShopOption1"
+					android:layout_centerHorizontal="true"
+					android:layout_marginTop="30dp"
+					android:layout_marginBottom="30dp"
+					>
+
+					<TextView
+						android:id="@+id/mainButtonShop1Text"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/QuickGame"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						android:layout_centerVertical="true"
+						/>
+					<TextView
+						android:id="@+id/mainButtonShop1Price"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/entryAndPrize"
+						android:layout_toRightOf="@id/mainButtonShop1Text"
+						android:textColor="@color/menu_blue"
+						android:textSize="20sp"
+						android:gravity="center"
+						android:layout_marginLeft="20dp"
+						android:layout_centerVertical="true"
+						/>
+
+				</RelativeLayout>
+
+
+				<RelativeLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:id="@+id/relativeLayout_ShopOption2"
+					android:layout_below="@id/relativeLayout_ShopOption1"
+					android:layout_centerHorizontal="true"
+					android:layout_marginTop="30dp"
+					android:layout_marginBottom="30dp"
+					>
+					<TextView
+						android:id="@+id/mainButtonShop2Text"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/QuickGame"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						/>
+					<TextView
+						android:id="@+id/mainButtonShop2Price"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/entryAndPrize"
+						android:layout_toRightOf="@id/mainButtonShop2Text"
+						android:textColor="@color/menu_blue"
+						android:textSize="20sp"
+						android:gravity="center"
+						android:layout_marginLeft="20dp"
+						/>
+
+				</RelativeLayout>
+
+				<RelativeLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:id="@+id/relativeLayout_ShopOption3"
+					android:layout_below="@id/relativeLayout_ShopOption2"
+					android:layout_centerHorizontal="true"
+					android:layout_marginTop="30dp"
+					android:layout_marginBottom="30dp"
+					>
+
+					<TextView
+						android:id="@+id/mainButtonShop3Text"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/QuickGame"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						/>
+					<TextView
+						android:id="@+id/mainButtonShop3Price"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/entryAndPrize"
+						android:layout_toRightOf="@id/mainButtonShop3Text"
+						android:textColor="@color/menu_blue"
+						android:textSize="20sp"
+						android:layout_marginLeft="20dp"
+						android:gravity="center"
+						/>
+
+				</RelativeLayout>
+
+			</RelativeLayout>
+
+
+		<LinearLayout
+			android:id="@+id/mainRelativeLayout_gamingbuttons"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/mainRelativeLayout_stats"
+			android:background="@color/cream"
+			android:layout_marginTop="30dp"
+			android:orientation="vertical">
+
+			<LinearLayout
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_weight="1"
+				android:id="@+id/relativeLayout_QuickGame"
+				android:layout_marginLeft="80dp"
+				android:layout_marginTop="20dp"
+				>
+
+				<ImageView
+					android:id="@+id/mainButtonQuickGame"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:textColor="@color/white"
+					android:background="@drawable/icon_quick_game_blue"
+					/>
+
+				<RelativeLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_toRightOf="@id/mainButtonQuickGame"
+					android:layout_centerVertical="true"
+					android:layout_marginLeft="20dp">
+					<TextView
+						android:id="@+id/mainButtonQuickGameText"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/QuickGame"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						/>
+					<TextView
+						android:id="@+id/mainButtonQuickGamePrice"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/entryAndPrize"
+						android:layout_below="@id/mainButtonQuickGameText"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						/>
+
+				</RelativeLayout>
+
+			</LinearLayout>
+
+
+			<LinearLayout
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_weight="1"
+				android:id="@+id/relativeLayout_Tournament"
+				android:layout_marginLeft="80dp"
+				android:layout_marginTop="20dp"
+				>
+
+				<ImageView
+					android:id="@+id/mainButtonTournament"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:textColor="@color/white"
+					android:background="@drawable/icon_tournament_blue"/>
+
+				<RelativeLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_toRightOf="@id/mainButtonTournament"
+					android:layout_centerVertical="true"
+					android:layout_marginLeft="20dp">
+					<TextView
+						android:id="@+id/mainButtonTournamentText"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/Tournament"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						/>
+					<TextView
+						android:id="@+id/mainButtonTournamentPrice"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/entryAndPrize"
+						android:layout_below="@id/mainButtonTournamentText"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						android:gravity="center"
+						/>
+				</RelativeLayout>
+
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/relativeLayout_OnlineOpponent"
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_weight="1"
+				android:layout_marginLeft="80dp"
+				android:layout_marginTop="20dp"
+				android:layout_marginBottom="20dp"
+
+				>
+
+				<ImageView
+					android:id="@+id/mainButtonOnlineOpponent"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:textColor="@color/white"
+					android:background="@drawable/icon_online_opponent_blue"/>
+				<RelativeLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_toRightOf="@id/mainButtonOnlineOpponent"
+					android:layout_centerVertical="true"
+					android:layout_marginLeft="20dp">
+
+					<TextView
+						android:id="@+id/mainButtonOnlineOpponentText"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/OnlineOpponent"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						/>
+					<TextView
+						android:id="@+id/mainButtonOnlineOpponentPrice"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/entryAndPrize"
+						android:layout_below="@id/mainButtonOnlineOpponentText"
+						android:textColor="@color/grey"
+						android:textSize="20sp"
+						/>
+
+				</RelativeLayout>
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+		<RelativeLayout
+			android:id="@+id/mainRelativeLayout_score"
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/mainButtonStatisticsTitle"
+			android:visibility="gone">
+			<ScrollView
+				android:layout_width="fill_parent"
+				android:layout_height="match_parent">
+				<LinearLayout
+					android:orientation="horizontal"
+					android:layout_height="wrap_content"
+					android:layout_width="fill_parent"
+					android:gravity="center">
+					<TextView
+						android:id="@+id/mainViewScoreTitles"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:textColor="@color/white"
+						android:textSize="24sp"
+						android:layout_marginRight="10dp"
+						android:gravity="right"
+						/>
+
+					<TextView
+						android:id="@+id/mainViewScoreValues"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:textColor="@color/white"
+						android:textSize="24sp"
+						android:layout_marginLeft="10dp"
+						android:gravity="left"
+						/>
+
+				</LinearLayout>
+
+			</ScrollView>
+		</RelativeLayout>
+
+
+		<RelativeLayout
+			android:id="@+id/mainRelativeLayout_Help"
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/mainButtonHelpTitle"
+			android:visibility="gone">
+			<ScrollView
+				android:layout_width="fill_parent"
+				android:layout_height="match_parent">
+				<WebView
+					android:id="@+id/mainViewRules"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:textColor="@color/white"
+					android:textSize="22sp"
+					android:layout_marginRight="10dp"
+					android:layout_marginLeft="10dp"
+					android:layout_marginBottom="10dp"
+					android:layout_marginTop="10dp"
+					android:gravity="left"
+					/>
+
+			</ScrollView>
+
+		</RelativeLayout>
+
+
+
+	</RelativeLayout>
+
+
+	<ListView
+		android:id="@+id/left_drawer"
+		android:layout_width="240dp"
+		android:layout_height="match_parent"
+		android:layout_gravity="start"
+		android:choiceMode="singleChoice"
+		android:divider="@android:color/transparent"
+		android:dividerHeight="0dp"
+		android:background="@color/background"/>
+
+</androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:ads="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+    
+    <LinearLayout
+        android:id="@+id/gameProgressLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+	    android:background="@color/backgroundGame"
+		android:orientation="vertical"
+        android:visibility="gone"
+		>
+
+        <TextView
+		    android:id="@+id/progressTextView"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+			android:layout_marginTop="200dp"
+			android:layout_marginBottom="50dp"
+			android:text=""
+			android:textSize="20sp"
+	        android:textColor="@color/white"
+			android:layout_gravity="center_vertical|center_horizontal"/>
+
+
+        <ProgressBar
+            android:id="@+id/gameProgressDialog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+			android:layout_gravity="center_vertical|center_horizontal"/>
+        
+    </LinearLayout>
+    
+    <LinearLayout
+	    android:id="@+id/tournamentLayout2Player"
+	    android:layout_width="fill_parent"
+	    android:layout_height="fill_parent"
+	    android:orientation="vertical"
+		android:background="@color/backgroundGame"
+		android:gravity="center">
+
+        <ImageView
+            android:id="@+id/imageViewMatchup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:src="@drawable/matchup" />
+
+		<TextView
+			android:id="@+id/tourn2_title"
+	        android:gravity="center"
+	        android:textSize="34sp"
+	        android:layout_width="wrap_content"
+	        android:layout_weight="3"
+	        android:layout_height="0dp"
+	        android:textColor="@color/white"
+	        android:layout_marginTop="10dp"
+	        android:text="@string/titleTournament2Player"
+	        />
+
+
+        <TextView
+            android:id="@+id/tourn2_matchup_player1"
+            android:textSize="20sp"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:textColor="@color/white"
+            />
+
+        <TextView
+            android:id="@+id/tourn2_matchup_player2"
+            android:textSize="20sp"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:textColor="@color/white"
+            />
+
+
+        <TextView
+			android:id="@+id/tourn2_message"
+	        android:gravity="center"
+	        android:textSize="34sp"
+	        android:layout_width="wrap_content"
+	        android:layout_weight="2"
+	        android:layout_height="0dp"
+	        android:textColor="@color/white"
+	        android:layout_marginTop="10dp"
+	     />
+
+    </LinearLayout>
+    
+    
+    <LinearLayout
+	    android:id="@+id/tournamentLayout8Player"
+	    android:layout_width="fill_parent"
+	    android:layout_height="fill_parent"
+	    android:orientation="vertical"
+		android:background="@color/backgroundGame"
+		android:gravity="left">
+
+		<TextView
+			android:id="@+id/tourn8_title"
+	        android:gravity="center"
+	        android:textSize="28sp"
+	        android:layout_width="wrap_content"
+	        android:layout_weight="4"
+	        android:layout_height="0dp"
+	        android:textColor="@color/white"
+	        android:layout_marginTop="5dp"
+	        android:text="@string/titleTournament8Player"
+	        />
+	               
+        
+	    <LinearLayout
+		    android:id="@+id/tournamentLayout8Player_matchup"
+		    android:layout_width="fill_parent"
+		    android:layout_height="0dp"
+		    android:layout_weight="20"
+		    android:orientation="horizontal"
+		    android:gravity="left"
+		    >
+        
+        	
+			<TextView
+				android:id="@+id/tourn8_round1"
+		        android:textSize="12sp"
+		        android:layout_width="0dp"
+		        android:layout_weight="2"
+		        android:layout_height="fill_parent"
+		        android:textColor="@color/white"
+		        />
+	       
+			<TextView
+				android:id="@+id/tourn8_round2"
+		        android:textSize="12sp"
+		        android:layout_width="0dp"
+		        android:layout_weight="1"
+		        android:layout_height="fill_parent"
+		        android:textColor="@color/white"
+				android:layout_marginLeft="5dp"
+		        />
+	
+			<TextView
+				android:id="@+id/tourn8_round3"
+		        android:textSize="12sp"
+		        android:layout_width="0dp"
+		        android:layout_weight="1"
+		        android:layout_height="fill_parent"
+		        android:textColor="@color/white"
+				android:layout_marginLeft="5dp"
+		        />
+	    
+		</LinearLayout>
+		
+	    <TextView
+			android:id="@+id/tourn8_message"
+	        android:gravity="center"
+	        android:textSize="34sp"
+	        android:layout_width="fill_parent"
+	        android:layout_weight="3"
+	        android:layout_height="0dp"
+	        android:textColor="@color/white"
+			android:layout_marginTop="5dp"
+	     />
+
+        <Button
+            android:id="@+id/gameButton2"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:textSize="24sp"
+            android:layout_weight="2"
+            android:onClick="gameButtonOnClick"
+            android:background="@drawable/button_menu"
+            android:layout_marginLeft="35dp"
+            android:layout_marginRight="35dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="5dp">
+        </Button>
+
+
+    </LinearLayout>
+
+
+	<LinearLayout
+	    android:id="@+id/gameLayout"
+	    android:layout_width="fill_parent"
+	    android:layout_height="fill_parent"
+	    android:orientation="vertical"
+		android:gravity="center"
+		android:background="@color/backgroundGame">
+
+		<!--
+		<TextView
+			android:id="@+id/countdown_timer_view_digital"
+			android:layout_width="wrap_content"
+			android:textSize="20sp"
+			android:gravity="center"
+			android:text="00:00"
+			android:textColor="@color/semi_white"
+			android:layout_height="0dp"
+			android:layout_weight="8"
+			android:visibility="visible"
+			android:layout_marginTop="10dp"
+			android:layout_marginBottom="10dp"
+			/>
+		-->
+
+		<com.nerdworks.negativechessfree.TimerView
+	        android:id="@+id/countdown_timer_view_player1"
+            android:layout_width="wrap_content"
+	        android:layout_height="0dp"
+	        android:layout_weight="1"
+			android:layout_marginTop="40dp"
+			android:visibility="visible"
+	    />
+
+		<TextView
+			android:id="@+id/view_info_player1"
+	        android:gravity="center"
+	        android:textSize="20sp"
+	        android:layout_width="wrap_content"
+	        android:layout_height="0dp"
+	        android:layout_weight="4"
+	        android:textColor="@color/semi_white"
+			android:visibility="visible"
+	        android:layout_marginTop="5dp"
+	        android:layout_marginBottom="2dp"
+
+		/>
+
+
+	    <com.nerdworks.negativechessfree.ChessBoardView
+	        android:id="@+id/chess_board"
+	        android:layout_width="match_parent"
+	        android:layout_height="0dp"
+	        android:layout_weight="60"
+	        android:gravity="center"
+			android:visibility="invisible"
+	    />
+
+	    <TextView
+			android:id="@+id/view_info_player2"
+	        android:gravity="center"
+	        android:textSize="20sp"
+	        android:layout_width="wrap_content"
+	        android:layout_height="0dp"
+	        android:layout_weight="4"
+	        android:textColor="@color/semi_white"
+	        android:visibility = "visible"
+	        android:layout_marginTop="2dp"
+	        android:layout_marginBottom="5dp"
+		/>
+
+
+	    <com.nerdworks.negativechessfree.TimerView
+	        android:id="@+id/countdown_timer_view_player2"
+	        android:layout_width="wrap_content"
+	        android:layout_height="0dp"
+	        android:layout_weight="1"
+	        android:visibility="visible"
+	        android:layout_marginBottom="0dp"
+
+	    />
+
+		<TextView
+			android:id="@+id/view_winner"
+	        android:gravity="center"
+	        android:textSize="28sp"
+	        android:layout_width="match_parent"
+	        android:layout_height="0dp"
+	        android:layout_weight="5"
+	        android:text="@string/goodLuck"
+	        android:textColor="@color/yellow"
+	        android:visibility = "invisible"
+		/>
+
+
+        <TextView
+            android:id="@+id/view_stats_update"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="8"
+            android:textColor="@color/semi_white"
+            android:visibility = "invisible"
+            />
+
+		<Button
+			android:id="@+id/gameButton3"
+			android:layout_width="fill_parent"
+			android:layout_height="0dp"
+			android:layout_weight="6"
+			android:textSize="24sp"
+			android:onClick="gameButtonOnClick"
+			android:background="@drawable/button_menu"
+			android:visibility="invisible"
+			android:layout_marginLeft="35dp"
+			android:layout_marginRight="35dp"
+			android:layout_marginBottom="10dp"
+			android:layout_centerInParent="true">
+		</Button>
+
+		<Button
+			android:id="@+id/gameButton1"
+			android:layout_width="fill_parent"
+			android:layout_height="0dp"
+			android:layout_weight="6"
+			android:textSize="24sp"
+			android:onClick="gameButtonOnClick"
+			android:background="@drawable/button_menu"
+			android:visibility="invisible"
+			android:layout_marginLeft="35dp"
+			android:layout_marginRight="35dp"
+			android:layout_centerInParent="true">
+		</Button>
+        <!--
+         <com.google.android.gms.ads.AdView
+                android:id="@+id/ad"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                ads:adUnitId="a1510c9b1969387"
+                ads:adSize="BANNER"
+                android:visibility="gone"
+            />
+         -->
+
+
+	</LinearLayout>
+
+	<ScrollView
+	    android:layout_width="match_parent"
+  		android:layout_height="wrap_content" >
+
+	     <TextView
+			    android:id="@+id/text_debug"
+		        android:layout_width="wrap_content"
+		        android:layout_height="wrap_content"
+		        android:text="@string/debugTextView"
+			 	android:visibility="gone"
+		        android:textColor="@color/yellow"/>
+	    	   	
+	</ScrollView>
+
+</merge>

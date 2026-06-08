@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Google Play game services IDs.
+Save this file as res/values/games-ids.xml in your project.
+-->
+<resources>
+  <string name="app_id">492818731036</string>
+  <string name="package_name">appinventor.ai_ketanh.NegativeChessFree</string>
+  <string name="achievement_winner">CgkInKCk8qsOEAIQKA</string>
+  <string name="achievement_three_blitz">CgkInKCk8qsOEAIQKQ</string>
+  <string name="achievement_five_blitz">CgkInKCk8qsOEAIQKg</string>
+  <string name="achievement_seven_blitz">CgkInKCk8qsOEAIQKw</string>
+  <string name="achievement_nine_blitz">CgkInKCk8qsOEAIQNQ</string>
+  <string name="achievement_hot_streak">CgkInKCk8qsOEAIQLA</string>
+  <string name="achievement_fiery_streak">CgkInKCk8qsOEAIQLQ</string>
+  <string name="achievement_frenzy">CgkInKCk8qsOEAIQLg</string>
+  <string name="achievement_in_the_know">CgkInKCk8qsOEAIQMA</string>
+  <string name="achievement_trending">CgkInKCk8qsOEAIQMQ</string>
+  <string name="achievement_striking_gold">CgkInKCk8qsOEAIQNg</string>
+  <string name="achievement_league_of_the_extraordinary">CgkInKCk8qsOEAIQMg</string>
+  <string name="achievement_top_of_the_world">CgkInKCk8qsOEAIQNw</string>
+  <string name="achievement_master_blaster">CgkInKCk8qsOEAIQLw</string>
+  <string name="leaderboard_rating_vs_computer">CgkInKCk8qsOEAIQIQ</string>
+  <string name="leaderboard_online_rating">CgkInKCk8qsOEAIQMw</string>
+  <string name="leaderboard_coins_earned">CgkInKCk8qsOEAIQNA</string>
+</resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "463646080969",
+    "project_id": "negativechessfree",
+    "storage_bucket": "negativechessfree.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:463646080969:android:0a319e872a0ebfc866b218",
+        "android_client_info": {
+          "package_name": "appinventor.ai_ketanh.NegativeChessFree"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-DuncZdION7nEhaUbKXna1KsS3Uxbe_4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

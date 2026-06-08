@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="white">#ffffffff</color>
+    <color name="semi_white">#ff888888</color>
+    <color name="black">#000000</color>
+    <color name="blue">#ff0000FF</color>
+    <color name="yellow">#ffffff00</color>
+    <color name="grey">#FF444444</color>
+    <color name="brown">#cd853f</color>
+    <color name="background">#4b3335</color>
+    <color name="backgroundGame">#4b3335</color>
+
+    <color name="backgroundBlue">#4ebdf0</color>
+    <color name="backgroundRed">#4ebdf0</color>
+    <color name="backgroundGreen">#2c8383</color>
+
+    <color name="menu_blue">#ff3090f0</color>
+
+
+
+    <color name="cream">#ffeeeeee</color>
+
+    <color name="transparent_white">#33ffffff</color>
+
+    <color name="backgroundGameOld">#5e4a3f</color>
+
+    <color name="black_overlay">#66000000</color>
+
+</resources>

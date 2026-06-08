@@ -1,0 +1,2 @@
+rootProject.name = "NegativeChessFree"
+include ':NegativeChessFree'
