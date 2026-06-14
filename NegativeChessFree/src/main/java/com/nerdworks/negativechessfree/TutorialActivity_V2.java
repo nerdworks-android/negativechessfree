@@ -10,7 +10,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 import com.nerdworks.negativechessfree.SimpleGestureFilter.SimpleGestureListener;
 
 public class TutorialActivity_V2 extends Activity implements SimpleGestureListener{

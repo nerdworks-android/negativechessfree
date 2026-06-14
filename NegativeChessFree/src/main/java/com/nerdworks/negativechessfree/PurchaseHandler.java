@@ -149,7 +149,13 @@ public class PurchaseHandler {
 
     public String getProductDescription(String productId) {
         ProductDetails pd = productDetailsMap.get(productId);
-        return pd != null ? pd.getDescription() : productId;
+        if (pd != null) return pd.getDescription();
+        switch (productId) {
+            case SKU_BUY_COINS_1000:  return "Buy 1,000 Coins";
+            case SKU_BUY_COINS_5000:  return "Buy 5,000 Coins";
+            case SKU_BUY_COINS_10000: return "Buy 10,000 Coins";
+            default: return productId;
+        }
     }
 
     public String getProductPrice(String productId) {

@@ -1,5 +1,6 @@
 package com.nerdworks.negativechessfree;
 
+import com.nerdworks.negativechessfree.BuildConfig;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -48,7 +49,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 /** This is the core of the application, all game activity originates from here */
 //@SuppressWarnings("unused")
@@ -176,6 +177,13 @@ public class GameActivity extends Activity {
 	VirtualPlayer VirtualMeBefore;
 	Score scoreObj;
 	SharedPreferencesDB myLocalDB;
+
+	private static final int HINT_COST = 200;
+	private View hintButton;
+	private volatile boolean isHintSearchRunning = false;
+	private boolean isSimulationMode = false;
+	private android.widget.TextView simButton;
+	static Runnable threadTaskSimPlayer2;
 
 	Game myGame, myGameTemp1, myGameTemp2;
 	private boolean hasAnimationStarted = false;
@@ -497,6 +505,10 @@ public class GameActivity extends Activity {
 
         /** Set the method that will respond to touch events on the canvas  */
         board = (ChessBoardView) findViewById(R.id.chess_board);
+        hintButton = findViewById(R.id.hintButton);
+        hintButton.setOnClickListener(v -> onHintButtonClicked());
+        simButton = findViewById(R.id.simButton);
+        simButton.setOnClickListener(v -> toggleSimulationMode());
 
 		if (Globals.isEnabledLogs) {
 			Globals.postCallFlowLogMsg("GameActivity.initializeBoardTouchListener, board="+board);
@@ -527,6 +539,7 @@ public class GameActivity extends Activity {
 					return true;
 				}
 				if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_UP) {
+					int prevGameState = myGame.gameState;
 					myRunnableHandler.removeCallbacks(timerTaskPlay);
 					//Globals.postCallFlowLogMsg("GameActivity.onTouch start (" + action + "), GameState " + myGame.getGameStateString() + "\n");
 					board.viewTouchProcessor(event);
@@ -593,6 +606,16 @@ public class GameActivity extends Activity {
 
 						if (Globals.isEnabledLogs) {
 							Globals.postCallFlowLogMsg("GameActivity.board.setOnTouchListener, touchSqIdx=" + board.touchSqIdx + ", isSqEmpty=" + isSqEmpty + ", pieceIdx=" + pieceIdx + ", pieceType=" + pieceType + ", pieceOwner=" + pieceOwner + ", numWrongPickInKillMode=" + numWrongPickInKillMode);
+						}
+
+						// Anti-shuffle: show message when user taps a blocked pick or destination
+						byte tapped = board.touchSqIdx;
+						if (prevGameState == Game.GAMESTATE_WAITPICK
+								&& myGame.listLegalPickBlocked.contains(tapped)) {
+							showAntiShuffleMessage(myGame.mapPickBlockReason.get(tapped & 0xFF));
+						} else if (prevGameState == Game.GAMESTATE_WAITPLACE
+								&& myGame.listLegalPlaceBlocked.contains(tapped)) {
+							showAntiShuffleMessage(myGame.mapPlaceBlockReason.get(tapped & 0xFF));
 						}
 					}
 				}
@@ -831,6 +854,7 @@ public class GameActivity extends Activity {
 
 				//Globals.postCallFlowLogMsg("GameActivity.timerTaskCountdown, gameState="+myGame.getGameStateString()+",whoseTurn="+myGame.whoseTurn);
 				//Globals.postCallFlowLogMsg("GameActivity.countDownTimer(" + myGame.gameTimer + "," + myGame.whoseTurn + ")\n");
+				if (isHintSearchRunning) { myRunnableHandler.postDelayed(timerTaskCountdown, 1000); return; }
 	        	if (--myGame.gameTimer <= 0) {
 		        	//viewCountDownTimer.setText("0:" + nf.format(myGame.gameTimer));
 
@@ -1453,7 +1477,7 @@ public class GameActivity extends Activity {
 				}
 				try  {
 					//Thread.sleep(1000);
-					determineAIMove();
+					determineAIMove_v3(); // swap to determineAIMove() to revert to old AI
 				} catch (Exception e) {
 					counter=-10;
 
@@ -1473,6 +1497,17 @@ public class GameActivity extends Activity {
 				} catch (Exception e) {
 					counter=-10;
 
+				}
+			}
+		};
+
+		threadTaskSimPlayer2 = new Runnable() {
+			@Override
+			public void run() {
+				try {
+					simulatePlayer2Move();
+				} catch (Exception e) {
+					android.util.Log.e("SimMode", "simulatePlayer2Move failed", e);
 				}
 			}
 		};
@@ -1518,6 +1553,20 @@ public class GameActivity extends Activity {
 				.show();
 	}
 
+
+	private void showAntiShuffleMessage(int reason) {
+		StringBuilder msg = new StringBuilder();
+		if ((reason & Game.BLOCK_REASON_REPETITION) != 0) {
+			msg.append("This move would repeat a recent position");
+		}
+		if ((reason & Game.BLOCK_REASON_DISTANCE) != 0) {
+			if (msg.length() > 0) msg.append("\n");
+			msg.append("No longer allowed to move away from opponent");
+		}
+		if (msg.length() > 0) {
+			Toast.makeText(this, msg.toString(), Toast.LENGTH_LONG).show();
+		}
+	}
 
 	private void popupUserNeedsKillModePieceSelectionWarning() {
 		numWrongPickInKillMode=0;
@@ -2266,6 +2315,11 @@ public class GameActivity extends Activity {
 					+ ", wasSecondForceDrawMessageShown=" + myGame.wasSecondForceDrawMessageShown);
 		}
 
+		if (isSimulationMode) {
+			forceDrawInitiate();
+			return;
+		}
+
 		myRunnableHandler.removeCallbacks(timerTaskPlay);
 		DialogInterface.OnClickListener dialogClickListener = new DialogInterface.OnClickListener() {
 			@Override
@@ -2409,6 +2463,13 @@ public class GameActivity extends Activity {
 		myLocalDB.writeSecureIsGameInProgress(this, true);
 		SharedPreferencesDB.setGameInProgressDetails(this, virtualMe, virtualOpponent, gameType);
 
+		if (myGame.isP1AI && simButton != null) {
+			simButton.setVisibility(View.VISIBLE);
+			simButton.setText(isSimulationMode ? "SIM ON" : "SIM");
+			simButton.setTextColor(isSimulationMode
+					? android.graphics.Color.rgb(0, 210, 60)
+					: getResources().getColor(R.color.semi_white, null));
+		}
 
 		if (myGame.whoseTurn == ChessPiece.PLAYER1 && myGame.isP1AI) {
 			if (Globals.isEnabledLogs) {
@@ -2521,6 +2582,8 @@ public class GameActivity extends Activity {
 			iterAnimation = 0;
 			hasAnimationStarted = true;
 			isAnimationDone = false;
+			board.hintPickSqIdx = 0;
+			board.hintPlaceSqIdx = 0;
 			myRunnableHandler.postDelayed(timerTaskAnimator, myTimerAnimatorClock);
 		} else {
 			//Globals.postCallFlowLogMsg("GameActivity.handleMoveAnimations()-continue animation\n");
@@ -2631,6 +2694,11 @@ public class GameActivity extends Activity {
 					}
 					else {
 						// proceed to my turn
+						if (myGame.isP1AI && hintButton != null) hintButton.setVisibility(View.VISIBLE);
+						if (myGame.isP1AI && simButton != null) simButton.setVisibility(View.VISIBLE);
+						if (isSimulationMode && myGame.isP1AI) {
+							performOnBackgroundThread(threadTaskSimPlayer2);
+						}
 						if (gameType == Globals.GAME_TYPE_ONLINE_1ON1 && isOnlineGamingBotActive) { // take a short detour for online bot to do some actions
 							if(!hasOnlineBotSentGoodLuckMessage) {
 								if(isChatEnabledForOnlineOpponent) {
@@ -2674,6 +2742,65 @@ public class GameActivity extends Activity {
 				}
 			}
 		}
+	}
+
+	private void toggleSimulationMode() {
+		isSimulationMode = !isSimulationMode;
+		simButton.setText(isSimulationMode ? "SIM ON" : "SIM");
+		simButton.setTextColor(isSimulationMode
+				? android.graphics.Color.rgb(0, 210, 60)
+				: getResources().getColor(R.color.semi_white, null));
+		if (isSimulationMode && myGame != null && myGame.whoseTurn == ChessPiece.PLAYER2
+				&& myGame.isP1AI && !myGame.isGameOver) {
+			performOnBackgroundThread(threadTaskSimPlayer2);
+		}
+	}
+
+	private void simulatePlayer2Move() {
+		Game gameSnapshot = new Game(myGame);
+		gameSnapshot.createListLegalPick();
+		if (gameSnapshot.listLegalPick.isEmpty()) return;
+		// Keep results in locals — never write board.pickSqIdx/placeSqIdx from background thread.
+		// autoPlaySingleKill may commit P2's move and advance to P1's turn before this search
+		// finishes; writing board coords from background would corrupt P1's state.
+		byte bestPick = gameSnapshot.listLegalPick.get(0);
+		gameSnapshot.createListLegalPlace(bestPick);
+		byte bestPlace = gameSnapshot.listLegalPlace.get(0);
+
+		double simS = 1.0; // default: full strength
+		if (virtualPlayerDatabase != null) {
+			for (VirtualPlayer vp : virtualPlayerDatabase.playerList) {
+				if (vp.playerRank == 100) {
+					simS = vp.playerStrength / VirtualPlayerDatabase.RATING_NORMALIZATION_SCALE;
+					break;
+				}
+			}
+		}
+		android.util.Log.d("SimMode", "rank=100 strength=" + (int)(simS * 100) + "%");
+
+		abTimedOut = false;
+		long deadline = System.currentTimeMillis() + 5000L;
+		for (int depth = 1; depth <= 7 && !abTimedOut; depth++) {
+			if (depth > 2 && r.nextDouble() >= Math.pow(simS, depth - 2)) break;
+			int[] result = abRoot(gameSnapshot, depth, deadline);
+			if (!abTimedOut && result != null) {
+				bestPick  = (byte) result[0];
+				bestPlace = (byte) result[1];
+			}
+		}
+		final byte finalPick  = bestPick;
+		final byte finalPlace = bestPlace;
+		runOnUiThread(() -> {
+			// Guard: if autoPlaySingleKill already committed P2's move, the turn has advanced
+			// to P1. Setting WAITHOLDPLACE here would corrupt P1's in-progress turn.
+			if (myGame.whoseTurn == ChessPiece.PLAYER2 && !myGame.isGameOver) {
+				int[] filtered = myGame.findAntiShuffleValidMove(finalPick, finalPlace);
+				board.pickSqIdx  = (byte) filtered[0];
+				board.placeSqIdx = (byte) filtered[1];
+				board.touchSqIdx = (byte) filtered[1];
+				myGame.gameState = Game.GAMESTATE_WAITHOLDPLACE;
+			}
+		});
 	}
 
 	private void takeMoveForBot() {
@@ -3094,6 +3221,300 @@ public class GameActivity extends Activity {
 
 
 	/* *************************************** */
+	/* **** ALPHA-BETA AI (v3)                 */
+	/* *************************************** */
+
+	private volatile boolean abTimedOut;
+	private static final int AB_WIN = 100_000;
+
+	/** Alpha-beta negamax with iterative deepening. Replaces determineAIMove() at the call site. */
+	protected void determineAIMove_v3() {
+		// Clear any hint from the human's previous turn
+		runOnUiThread(() -> {
+			board.hintPickSqIdx = 0;
+			board.hintPlaceSqIdx = 0;
+			board.invalidate();
+			if (hintButton != null) hintButton.setVisibility(View.INVISIBLE);
+		});
+
+		// Snapshot avoids logging noise (myGame.isGameAIObject=false logs every search call)
+		// and prevents the search from touching myGame.listLegalPlace on the background thread.
+		Game aiSnapshot = new Game(myGame);
+		board.pickSqIdx = aiSnapshot.listLegalPick.get(0);
+		aiSnapshot.createListLegalPlace(board.pickSqIdx);
+		board.placeSqIdx = aiSnapshot.listLegalPlace.get(0);
+
+		double s = virtualOpponent.playerStrength / VirtualPlayerDatabase.RATING_NORMALIZATION_SCALE;
+		abTimedOut = false;
+		long deadline = System.currentTimeMillis() + 3000L;
+		long searchStart = System.currentTimeMillis();
+		int depthReached = 0;
+		for (int depth = 1; depth <= 7 && !abTimedOut; depth++) {
+			// Depth 1+2 always run. Beyond that: P(reach depth d) = s^(d-2). Stronger players go deeper.
+			if (depth > 2 && r.nextDouble() >= Math.pow(s, depth - 2)) break;
+			int[] result = abRoot(aiSnapshot, depth, deadline);
+			if (!abTimedOut && result != null) {
+				board.pickSqIdx = (byte) result[0];
+				board.placeSqIdx = (byte) result[1];
+				depthReached = depth;
+			}
+		}
+		android.util.Log.d("AISearch", "strength=" + (int)(s*100) + "% depth=" + depthReached
+				+ " timedOut=" + abTimedOut
+				+ " ms=" + (System.currentTimeMillis() - searchStart));
+
+		// Apply anti-shuffle filter to the chosen move
+		int[] filtered = myGame.findAntiShuffleValidMove(board.pickSqIdx, board.placeSqIdx);
+		board.pickSqIdx  = (byte) filtered[0];
+		board.placeSqIdx = (byte) filtered[1];
+
+		// Show hint button now that it's the human's turn (vs-AI games only)
+		if (myGame.isP1AI) {
+			runOnUiThread(() -> { if (hintButton != null) hintButton.setVisibility(View.VISIBLE); });
+		}
+
+		board.touchSqIdx = board.placeSqIdx;
+		if (delayBeforePlacingPiece == 0) {
+			board.touchSqIdx = board.placeSqIdx;
+			myGame.gameState = Game.GAMESTATE_WAITHOLDPLACE;
+		} else {
+			myRunnableHandler.post(timerTaskAIMove);
+		}
+	}
+
+	/** Root search: returns [pick, place, bestScore, secondBestScore], or null if timed out. */
+	private int[] abRoot(Game game, int maxDepth, long deadline) {
+		int bestScore = -(AB_WIN + 1);
+		int secondBestScore = -(AB_WIN + 1);
+		int bestPick = -1, bestPlace = -1;
+		for (Byte pick : new ArrayList<>(game.listLegalPick)) {
+			if (abTimedOut) break;
+			game.createListLegalPlace(pick);
+			for (Byte place : new ArrayList<>(game.listLegalPlace)) {
+				if (abTimedOut) break;
+				Game child = new Game(game);
+				child.movePiece(pick, place, true);
+				child.updateMoveArrays(pick, place);
+				child.swapTurn();
+				child.createListLegalPick();
+				int score = child.isGameOver ? -AB_WIN
+						: -abSearch(child, maxDepth - 1, -(AB_WIN + 1), -bestScore, deadline);
+				if (!abTimedOut && score > bestScore) {
+					secondBestScore = bestScore;
+					bestScore = score;
+					bestPick = pick;
+					bestPlace = place;
+				} else if (!abTimedOut && score > secondBestScore) {
+					secondBestScore = score;
+				}
+			}
+		}
+		return (abTimedOut || bestPick == -1) ? null : new int[]{bestPick, bestPlace, bestScore, secondBestScore};
+	}
+
+	/** Negamax alpha-beta. Score is always from the perspective of the player to move. */
+	private int abSearch(Game game, int depth, int alpha, int beta, long deadline) {
+		if (System.currentTimeMillis() > deadline) { abTimedOut = true; return 0; }
+		if (game.isGameOver) return AB_WIN; // current player has no moves → wins in antichess
+		if (depth == 0) return abEval(game);
+		for (Byte pick : new ArrayList<>(game.listLegalPick)) {
+			game.createListLegalPlace(pick);
+			for (Byte place : new ArrayList<>(game.listLegalPlace)) {
+				Game child = new Game(game);
+				child.movePiece(pick, place, true);
+				child.updateMoveArrays(pick, place);
+				child.swapTurn();
+				child.createListLegalPick();
+				int score = -abSearch(child, depth - 1, -beta, -alpha, deadline);
+				if (abTimedOut) return 0;
+				if (score > alpha) alpha = score;
+				if (alpha >= beta) return alpha;
+			}
+		}
+		return alpha;
+	}
+
+	/** Piece-count evaluation from current player's perspective. Fewer own pieces = better in antichess.
+	 *  Bonus for own pieces that are en prise (opponent can capture them next turn — those pieces are as good as gone). */
+	private int abEval(Game game) {
+		int own = 0, opp = 0, enPrise = 0;
+		for (ChessPiece p : game.listOfChessPieces) {
+			if (!p.isAlive) continue;
+			if (p.pieceOwner == game.whoseTurn) {
+				own++;
+				byte loc = p.pieceLocation;
+				for (ChessPiece op : game.listOfChessPieces) {
+					if (op.isAlive && op.pieceOwner != game.whoseTurn && op.listKills.contains(loc)) {
+						enPrise++;
+						break;
+					}
+				}
+			} else {
+				opp++;
+			}
+		}
+		// en prise pieces are effectively already captured — weight them double
+		return opp - own + enPrise * 2;
+	}
+
+	/** Converts a square index (1-64) to chess notation e.g. 1→"a1", 64→"h8". */
+	private String squareName(int sq) {
+		return "" + (char)('a' + (sq - 1) % 8) + ((sq - 1) / 8 + 1);
+	}
+
+	/* *************************************** */
+	/* **** HINT SYSTEM                        */
+	/* *************************************** */
+
+	private static final int HINT_WIN           = 4;
+	private static final int HINT_STRONG        = 3;
+	private static final int HINT_ESCAPE_CHAIN  = 2;
+	private static final int HINT_AVOID_CAPTURE = 1;
+	private static final int HINT_WEAK          = 0;
+
+	private void onHintButtonClicked() {
+		if (myGame == null || myGame.whoseTurn != ChessPiece.PLAYER2) return;
+		SharedPreferences prefs = getSharedPreferences(Globals.SHAREDPREF_GENERAL, Context.MODE_PRIVATE);
+		int bank     = myLocalDB.getSecureCoinsInTheBank(prefs, 1);
+		int winnings = myLocalDB.getSecureCoinWinnings(prefs, 1);
+		if (bank + winnings < HINT_COST) {
+			android.widget.Toast.makeText(this, "Not enough coins for a hint (need " + HINT_COST + ")", android.widget.Toast.LENGTH_SHORT).show();
+			return;
+		}
+		hintButton.setVisibility(View.INVISIBLE);
+		isHintSearchRunning = true;
+		final Game snapshot = new Game(myGame);
+		new Thread(() -> {
+			abTimedOut = false;
+			long deadline = System.currentTimeMillis() + 5000L;
+			int[] best = null;
+			int hintDepthReached = 0;
+			long hintStart = System.currentTimeMillis();
+			for (int depth = 1; depth <= 7 && !abTimedOut; depth++) {
+				int[] result = abRoot(snapshot, depth, deadline);
+				if (!abTimedOut && result != null) { best = result; hintDepthReached = depth; }
+			}
+			android.util.Log.d("HintSearch", "depth=" + hintDepthReached
+					+ " score=" + (best != null ? best[2] : "null")
+					+ " timedOut=" + abTimedOut
+					+ " ms=" + (System.currentTimeMillis() - hintStart));
+
+			final int[] move = best;
+			if (move == null) {
+				runOnUiThread(() -> { isHintSearchRunning = false; hintButton.setVisibility(View.VISIBLE); });
+				return;
+			}
+
+			final int category = classifyHintMove(snapshot, move);
+
+			runOnUiThread(() -> {
+				if (category == HINT_WEAK) {
+					new android.app.AlertDialog.Builder(GameActivity.this)
+							.setTitle("No Useful Move Found")
+							.setMessage("No move was found that improves your position. Save your coins.")
+							.setPositiveButton("OK", (d, w) -> {
+								isHintSearchRunning = false;
+								hintButton.setVisibility(View.VISIBLE);
+							})
+							.setOnCancelListener(d -> {
+								isHintSearchRunning = false;
+								hintButton.setVisibility(View.VISIBLE);
+							})
+							.show();
+					return;
+				}
+
+				String title;
+				String message;
+				switch (category) {
+					case HINT_WIN:
+						title   = "Winning Move Found!";
+						message = "A forced winning sequence exists from this position.";
+						break;
+					case HINT_STRONG:
+						title   = "Strong Move Found";
+						message = hintStrengthMessage(move[2]);
+						break;
+					case HINT_ESCAPE_CHAIN:
+						title   = "Escape Move Found";
+						message = "Move found that breaks you out of a forced capture sequence.";
+						break;
+					default: // HINT_AVOID_CAPTURE
+						title   = "Defensive Move Found";
+						message = "Move found that avoids having to capture your opponent's piece.";
+						break;
+				}
+				message += "\n\nUse " + HINT_COST + " coins to reveal it?";
+
+				new android.app.AlertDialog.Builder(GameActivity.this)
+						.setTitle(title)
+						.setMessage(message)
+						.setPositiveButton("Use " + HINT_COST + " coins", (d, w) -> {
+							int fromBank     = Math.min(HINT_COST, bank);
+							int fromWinnings = Math.max(0, HINT_COST - fromBank);
+							myLocalDB.writeSecureCoins(prefs, bank - fromBank, winnings - fromWinnings);
+							applyHint(move);
+							isHintSearchRunning = false;
+						})
+						.setNegativeButton("Cancel", (d, w) -> {
+							isHintSearchRunning = false;
+							hintButton.setVisibility(View.VISIBLE);
+						})
+						.setOnCancelListener(d -> {
+							isHintSearchRunning = false;
+							hintButton.setVisibility(View.VISIBLE);
+						})
+						.show();
+			});
+		}).start();
+	}
+
+	private int classifyHintMove(Game snapshot, int[] move) {
+		if (move[2] >= AB_WIN) return HINT_WIN;
+
+		boolean player2WasInKillMode = snapshot.isKillMode;
+
+		Game test = new Game(snapshot);
+		test.movePiece((byte) move[0], (byte) move[1], true);
+		test.updateMoveArrays((byte) move[0], (byte) move[1]);
+		test.swapTurn();
+		test.createListLegalPick();
+
+		// Opponent forced to capture your piece next turn
+		if (test.isKillMode) return HINT_STRONG;
+
+		// Check whether Player2's pieces currently have kills (approximation of next-turn kill mode)
+		boolean player2HasKills = false;
+		for (ChessPiece p : test.listOfChessPieces) {
+			if (p.isAlive && p.pieceOwner == ChessPiece.PLAYER2 && !p.listKills.isEmpty()) {
+				player2HasKills = true;
+				break;
+			}
+		}
+
+		if (!player2HasKills) {
+			// Player2 won't be forced to capture on the next turn
+			return player2WasInKillMode ? HINT_ESCAPE_CHAIN : HINT_AVOID_CAPTURE;
+		}
+
+		return HINT_WEAK;
+	}
+
+	private String hintStrengthMessage(int score) {
+		if (score >= 8) return "Opponent is forced into a long capture chain.";
+		if (score >= 4) return "Opponent is forced to take multiple of your pieces.";
+		return "Opponent is forced to capture your piece.";
+	}
+
+	private void applyHint(int[] move) {
+		runOnUiThread(() -> {
+			board.hintPickSqIdx  = (byte) move[0];
+			board.hintPlaceSqIdx = (byte) move[1];
+			board.invalidate();
+		});
+	}
+
+	/* *************************************** */
 	/* **** PLAY TIMER HANDLER FUNCTION        */
 	/* *************************************** */
 	public void handlePlayTimer() {
@@ -3437,6 +3858,7 @@ public class GameActivity extends Activity {
 		timerTaskPlay = null;
 		threadTaskAI = null;
 		threadTaskBot = null;
+		threadTaskSimPlayer2 = null;
 		threadTaskStartGame = null;
 		timerTaskAnimator = null;
 		timerTaskOfflineTournamentCreator = null;
@@ -3646,8 +4068,18 @@ public class GameActivity extends Activity {
 
 		/* Score update for single player game or look for next game in tournament */
 		if (gameType==Globals.GAME_TYPE_OFFLINE_1ON1  || gameType == Globals.GAME_TYPE_PRACTICE || gameType==Globals.GAME_TYPE_ONLINE_1ON1) {
-			/*myRunnableHandler.postDelayed(timerTaskEndTournamentHandler, myTimerEndGameHandler);*/
-			myRunnableHandler.postDelayed(timerTaskEndGameAnimator, myTimerAnimatorClock);
+			if (isSimulationMode && (gameType == Globals.GAME_TYPE_OFFLINE_1ON1 || gameType == Globals.GAME_TYPE_PRACTICE)) {
+				myRunnableHandler.postDelayed(() -> {
+					setLayoutTransition(SCREEN_WAIT);
+					releaseViewObjects();
+					initView();
+					Tournament.MAX_TOURNAMENT_ENTRIES = 2;
+					myRunnableHandler.postDelayed(timerTaskOfflineTournamentCreator, myTimerGeneralTask);
+				}, 1500);
+			} else {
+				/*myRunnableHandler.postDelayed(timerTaskEndTournamentHandler, myTimerEndGameHandler);*/
+				myRunnableHandler.postDelayed(timerTaskEndGameAnimator, myTimerAnimatorClock);
+			}
 		}
 		else if  (gameType == Globals.GAME_TYPE_OFFLINE_TOURNAMENT) {//finish off the other matches and kick off another round
 			if (myTournament.isTournamentDone) {

@@ -1,24 +1,28 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) localProps.load(new FileInputStream(localPropsFile))
+
 android {
-    namespace 'appinventor.ai_ketanh.NegativeChessFree'
+    namespace 'com.nerdworks.negativechessfree'
     compileSdk 35
 
     signingConfigs {
         config {
             keyAlias 'androidkey'
             keyPassword 'android'
-            storeFile file('../android.keystore')
+            storeFile file('../android-new.keystore')
             storePassword 'android'
         }
     }
 
     defaultConfig {
-        applicationId "appinventor.ai_ketanh.NegativeChessFree"
+        applicationId "com.nerdworks.negativechessfree"
         minSdk 23
         targetSdk 35
-        versionCode 55
+        versionCode 57
         versionName "4.1"
         signingConfig signingConfigs.config
     }
@@ -31,7 +35,15 @@ android {
         }
         debug {
             signingConfig signingConfigs.config
+            buildConfigField "String", "ANTHROPIC_API_KEY", "\"${localProps['anthropic.key'] ?: ''}\""
         }
+        release {
+            buildConfigField "String", "ANTHROPIC_API_KEY", '""'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     compileOptions {

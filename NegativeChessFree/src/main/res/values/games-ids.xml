@@ -1,26 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-Google Play game services IDs.
-Save this file as res/values/games-ids.xml in your project.
--->
+<!--Google Play game services IDs. Save this file as res/values/games-ids.xml in your project.-->
 <resources>
-  <string name="app_id">492818731036</string>
-  <string name="package_name">appinventor.ai_ketanh.NegativeChessFree</string>
-  <string name="achievement_winner">CgkInKCk8qsOEAIQKA</string>
-  <string name="achievement_three_blitz">CgkInKCk8qsOEAIQKQ</string>
-  <string name="achievement_five_blitz">CgkInKCk8qsOEAIQKg</string>
-  <string name="achievement_seven_blitz">CgkInKCk8qsOEAIQKw</string>
-  <string name="achievement_nine_blitz">CgkInKCk8qsOEAIQNQ</string>
-  <string name="achievement_hot_streak">CgkInKCk8qsOEAIQLA</string>
-  <string name="achievement_fiery_streak">CgkInKCk8qsOEAIQLQ</string>
-  <string name="achievement_frenzy">CgkInKCk8qsOEAIQLg</string>
-  <string name="achievement_in_the_know">CgkInKCk8qsOEAIQMA</string>
-  <string name="achievement_trending">CgkInKCk8qsOEAIQMQ</string>
-  <string name="achievement_striking_gold">CgkInKCk8qsOEAIQNg</string>
-  <string name="achievement_league_of_the_extraordinary">CgkInKCk8qsOEAIQMg</string>
-  <string name="achievement_top_of_the_world">CgkInKCk8qsOEAIQNw</string>
-  <string name="achievement_master_blaster">CgkInKCk8qsOEAIQLw</string>
-  <string name="leaderboard_rating_vs_computer">CgkInKCk8qsOEAIQIQ</string>
-  <string name="leaderboard_online_rating">CgkInKCk8qsOEAIQMw</string>
-  <string name="leaderboard_coins_earned">CgkInKCk8qsOEAIQNA</string>
+  <!--app_id-->
+  <string name="app_id" translatable="false">463646080969</string>
+  <!--package_name-->
+  <string name="package_name" translatable="false">com.nerdworks.negativechessfree</string>
+  <!--achievement Winner-->
+  <string name="achievement_winner" translatable="false">CgkIyf_Wm78NEAIQCg</string>
+  <!--achievement Three Blitz-->
+  <string name="achievement_three_blitz" translatable="false">CgkIyf_Wm78NEAIQBA</string>
+  <!--achievement Five Blitz-->
+  <string name="achievement_five_blitz" translatable="false">CgkIyf_Wm78NEAIQBw</string>
+  <!--achievement Seven Blitz-->
+  <string name="achievement_seven_blitz" translatable="false">CgkIyf_Wm78NEAIQDQ</string>
+  <!--achievement Nine Blitz-->
+  <string name="achievement_nine_blitz" translatable="false">CgkIyf_Wm78NEAIQCA</string>
+  <!--achievement Hot Streak-->
+  <string name="achievement_hot_streak" translatable="false">CgkIyf_Wm78NEAIQAg</string>
+  <!--achievement Fiery Streak-->
+  <string name="achievement_fiery_streak" translatable="false">CgkIyf_Wm78NEAIQBg</string>
+  <!--achievement Frenzy-->
+  <string name="achievement_frenzy" translatable="false">CgkIyf_Wm78NEAIQCw</string>
+  <!--achievement In The Know-->
+  <string name="achievement_in_the_know" translatable="false">CgkIyf_Wm78NEAIQDg</string>
+  <!--achievement Trending-->
+  <string name="achievement_trending" translatable="false">CgkIyf_Wm78NEAIQDA</string>
+  <!--achievement Striking Gold-->
+  <string name="achievement_striking_gold" translatable="false">CgkIyf_Wm78NEAIQDw</string>
+  <!--achievement League of the Extraordinary-->
+  <string name="achievement_league_of_the_extraordinary" translatable="false">CgkIyf_Wm78NEAIQCQ</string>
+  <!--achievement Top of the World-->
+  <string name="achievement_top_of_the_world" translatable="false">CgkIyf_Wm78NEAIQBQ</string>
+  <!--achievement Master Blaster-->
+  <string name="achievement_master_blaster" translatable="false">CgkIyf_Wm78NEAIQAw</string>
+  <!--leaderboard Rating vs Computer-->
+  <string name="leaderboard_rating_vs_computer" translatable="false">CgkIyf_Wm78NEAIQEA</string>
+  <!--leaderboard Online Rating-->
+  <string name="leaderboard_online_rating" translatable="false">CgkIyf_Wm78NEAIQEQ</string>
+  <!--leaderboard Coins Earned-->
+  <string name="leaderboard_coins_earned" translatable="false">CgkIyf_Wm78NEAIQEg</string>
 </resources>

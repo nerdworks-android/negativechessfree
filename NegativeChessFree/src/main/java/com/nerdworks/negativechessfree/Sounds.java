@@ -6,7 +6,7 @@ import android.media.MediaPlayer.OnCompletionListener;
 
 import java.io.IOException;
 
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 public class Sounds {
 

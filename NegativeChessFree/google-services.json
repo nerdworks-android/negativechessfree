@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:463646080969:android:0a319e872a0ebfc866b218",
+        "mobilesdk_app_id": "1:463646080969:android:25f12e51b1ee28c466b218",
         "android_client_info": {
-          "package_name": "appinventor.ai_ketanh.NegativeChessFree"
+          "package_name": "com.nerdworks.negativechessfree"
         }
       },
       "oauth_client": [],

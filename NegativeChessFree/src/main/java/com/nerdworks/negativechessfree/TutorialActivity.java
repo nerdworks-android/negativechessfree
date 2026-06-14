@@ -22,7 +22,7 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Random;
 
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 public class TutorialActivity extends Activity {
 

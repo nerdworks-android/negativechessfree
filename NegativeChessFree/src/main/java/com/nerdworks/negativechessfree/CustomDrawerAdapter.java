@@ -15,7 +15,7 @@ import android.widget.TextView;
 
 import java.util.List;
 
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 public class CustomDrawerAdapter extends ArrayAdapter<DrawerItem> {
 

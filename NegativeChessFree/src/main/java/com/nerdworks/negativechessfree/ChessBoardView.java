@@ -19,7 +19,7 @@ import android.view.View;
 
 import java.util.ArrayList;
 
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 /**
  * @author ketanh
@@ -59,6 +59,8 @@ public class ChessBoardView extends View {
 	public byte touchSqIdx = 0;
 	public byte pickSqIdx = 0;
 	public byte placeSqIdx = 0;
+	public byte hintPickSqIdx = 0;
+	public byte hintPlaceSqIdx = 0;
 	
     public int chessBoardSize=0;
     public int chessBoardImageSize=0;
@@ -235,6 +237,36 @@ public class ChessBoardView extends View {
 				}
 			}
 
+			// Draw hint arrow (green, pick center → place center)
+			if (hintPickSqIdx != 0) {
+				float fromX = myChessBoardX + ((hintPickSqIdx  - 1) % 8 + 0.5f) * mySqWidth;
+				float fromY = myChessBoardY + ((hintPickSqIdx  - 1) / 8 + 0.5f) * mySqWidth;
+				float toX   = myChessBoardX + ((hintPlaceSqIdx - 1) % 8 + 0.5f) * mySqWidth;
+				float toY   = myChessBoardY + ((hintPlaceSqIdx - 1) / 8 + 0.5f) * mySqWidth;
+
+				double angle    = Math.atan2(toY - fromY, toX - fromX);
+				float  headLen  = mySqWidth * 0.38f;
+				float  spread   = (float) (Math.PI / 5);
+
+				myRectPaint.setColor(Color.argb(220, 0, 191, 255));
+				myRectPaint.setStyle(Style.STROKE);
+				myRectPaint.setStrokeWidth(mySqWidth / 11f);
+				myRectPaint.setStrokeCap(Paint.Cap.ROUND);
+				myChessBoardCanvas.drawLine(fromX, fromY, toX, toY, myRectPaint);
+
+				Path arrowHead = new Path();
+				arrowHead.moveTo(toX, toY);
+				arrowHead.lineTo(
+					toX + headLen * (float) Math.cos(angle + Math.PI - spread),
+					toY + headLen * (float) Math.sin(angle + Math.PI - spread));
+				arrowHead.lineTo(
+					toX + headLen * (float) Math.cos(angle + Math.PI + spread),
+					toY + headLen * (float) Math.sin(angle + Math.PI + spread));
+				arrowHead.close();
+				myRectPaint.setStyle(Style.FILL);
+				myChessBoardCanvas.drawPath(arrowHead, myRectPaint);
+			}
+
 			if (curGame != null) {
 				for (ChessPiece curPiece : curGame.listOfChessPieces) {
 					if (curPiece.isAlive) {
@@ -243,6 +275,24 @@ public class ChessBoardView extends View {
 					}
 				}
 				
+			}
+
+			// Draw anti-shuffle red crosses over pieces
+			switch (curGame.gameState) {
+				case Game.GAMESTATE_WAITPICK:
+				case Game.GAMESTATE_WAITHOLDPICK:
+					if (!curGame.listLegalPickBlocked.isEmpty()) {
+						drawRedCross(myChessBoardCanvas, curGame.listLegalPickBlocked, mySqWidth / 10);
+					}
+					break;
+				case Game.GAMESTATE_WAITPLACE:
+				case Game.GAMESTATE_WAITHOLDPLACE:
+					if (!curGame.listLegalPlaceBlocked.isEmpty()) {
+						drawRedCross(myChessBoardCanvas, curGame.listLegalPlaceBlocked, mySqWidth / 10);
+					}
+					break;
+				default:
+					break;
 			}
 
 			if (isDrawLineForKillMove) {
@@ -349,6 +399,21 @@ public class ChessBoardView extends View {
 		}*/
 	}
 	
+	private void drawRedCross(Canvas canvas, ArrayList<Byte> list, int strokeWidth) {
+		myRectPaint.setColor(Color.rgb(220, 0, 0));
+		myRectPaint.setStyle(Style.STROKE);
+		myRectPaint.setStrokeWidth(strokeWidth);
+		float pad = strokeWidth * 1.5f;
+		for (Byte sqIdx : list) {
+			float x0 = myChessBoardX + ((sqIdx - 1) % 8) * mySqWidth + pad;
+			float y0 = myChessBoardY + ((sqIdx - 1) / 8) * mySqWidth + pad;
+			float x1 = x0 + mySqWidth - 2 * pad;
+			float y1 = y0 + mySqWidth - 2 * pad;
+			canvas.drawLine(x0, y0, x1, y1, myRectPaint);
+			canvas.drawLine(x1, y0, x0, y1, myRectPaint);
+		}
+	}
+
 	public void myDrawRect(Canvas canvas, ArrayList<Byte> myListToDraw, double rectOffset, int drawColor, int strokeWidth, Style style) {
 		myRectPaint.setStyle(style);
 		myRectPaint.setStrokeWidth(strokeWidth);

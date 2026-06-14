@@ -8,7 +8,7 @@ import androidx.core.app.NavUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.Window;
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 public class SettingsActivity extends Activity {
 	

@@ -3,7 +3,7 @@ package com.nerdworks.negativechessfree;
 import android.content.Context;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 public class Animator {
 

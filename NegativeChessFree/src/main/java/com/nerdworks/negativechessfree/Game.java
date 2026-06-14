@@ -4,6 +4,7 @@
 package com.nerdworks.negativechessfree;
 
 import android.content.Context;
+import android.util.SparseIntArray;
 import android.widget.Toast;
 
 import java.io.IOException;
@@ -34,6 +35,21 @@ public class Game {
 	private byte[] arrayNumDir = {4,8,4,8,8,1,1,2,1,1,2};
 	int numConsecutiveNonKillMoves = 0;
 	int numConsecutiveKillsPlayer1 = 0;
+
+	// Anti-shuffle: position history per player (reset on any capture)
+	public ArrayList<Long> positionHistoryP1 = new ArrayList<>();
+	public ArrayList<Long> positionHistoryP2 = new ArrayList<>();
+
+	// Anti-shuffle: blocked move lists (rebuilt each turn by createListLegalPick/createListLegalPlace)
+	public ArrayList<Byte> listLegalPickBlocked  = new ArrayList<>();
+	public ArrayList<Byte> listLegalPlaceBlocked = new ArrayList<>();
+	public SparseIntArray  mapPickBlockReason    = new SparseIntArray();
+	public SparseIntArray  mapPlaceBlockReason   = new SparseIntArray();
+
+	static final int BLOCK_REASON_REPETITION       = 1;
+	static final int BLOCK_REASON_DISTANCE         = 2;
+	static final int POSITION_HISTORY_WINDOW       = 8;
+	static final int COMPOSITE_DIST_LULL_THRESHOLD = 8;
 
 	private byte[] arrayPromotion_Player1;
 	private byte[] arrayPromotion_Player2;
@@ -226,6 +242,9 @@ public class Game {
 		whoseTurn = curGame.whoseTurn;
 		setPieceColorP2(curGame.pieceColorP2);
 		isGameAIObject=true;
+		numConsecutiveNonKillMoves = curGame.numConsecutiveNonKillMoves;
+		for (Long v : curGame.positionHistoryP1) positionHistoryP1.add(v);
+		for (Long v : curGame.positionHistoryP2) positionHistoryP2.add(v);
 	}
 
 	public void createListLegalPlace(byte touchSqIdx) {
@@ -234,10 +253,15 @@ public class Game {
 				Globals.postCallFlowLogMsg("Game.createListLegalPlace(touchSqIdx=" + (touchSqIdx - 1) + "), chessPieceIdx(" + chessBoardSqPieceIdx.get(touchSqIdx - 1) + ")\n");
 			}
 		}
+		listLegalPlaceBlocked.clear();
+		mapPlaceBlockReason.clear();
 		if (isKillMode) {
 			listLegalPlace = listOfChessPieces.get(chessBoardSqPieceIdx.get(touchSqIdx-1)).listKills;
 		} else {
 			listLegalPlace = listOfChessPieces.get(chessBoardSqPieceIdx.get(touchSqIdx-1)).listMoves;
+			if (numConsecutiveNonKillMoves > 0) {
+				buildPlaceBlockLists(touchSqIdx);
+			}
 		}
 	}
 	
@@ -249,36 +273,45 @@ public class Game {
 		movePieceAction(pickSqIdx,placeSqIdx,isAITestMove);
 	}
 	
+	private static String sqStr(byte sq) {
+		return "r" + ((sq-1)/8+1) + "c" + ((sq-1)%8+1) + "(sq" + sq + ")";
+	}
+
 	public void movePieceAction(byte pickSqIdx, byte placeSqIdx, boolean isAITestMove) {
-		if (!isGameAIObject) {
-			if (Globals.isEnabledLogs) {
-				Globals.postCallFlowLogMsg("Game.movePieceAction(from:" + pickSqIdx + ",to:" + placeSqIdx + ")\n");
-			}
-		}
 		byte chessPiecePickIdx = (chessBoardSqPieceIdx.get(pickSqIdx-1));
 		byte chessPiecePlaceIdx = (chessBoardSqPieceIdx.get(placeSqIdx-1));
 		/* First do the basic thing, just move the piece that was picked up
 		 * we will worry about taking care of a potentially killed piece next*/
-		ChessPiece chessPiecePick = listOfChessPieces.get(chessPiecePickIdx); 
+		ChessPiece chessPiecePick = listOfChessPieces.get(chessPiecePickIdx);
+		if (!isGameAIObject) {
+			if (Globals.isEnabledLogs) {
+				Globals.postCallFlowLogMsg("Game.move: " + (whoseTurn==ChessPiece.PLAYER1?"P1":"P2")
+						+ " " + chessPiecePick.getPieceTypeString()
+						+ " " + sqStr(pickSqIdx) + " -> " + sqStr(placeSqIdx) + "\n");
+			}
+		}
 		chessPiecePick.pieceLocation = placeSqIdx;
 		chessPiecePick.hasMoved = true;
 
 		isChessBoardSqEmpty.set(pickSqIdx-1, true);
-		
+
 		chessBoardSqPieceType.set(pickSqIdx-1, ChessPiece.NONE);
-		
+
 		chessBoardSqPieceIdx.set(pickSqIdx-1, (byte) 0);
-		
+
 		/* Now check if there was a piece already on the placeSq, and finish its last rites */
 		if (!isChessBoardSqEmpty.get(placeSqIdx-1)) {
 			if (!isGameAIObject) {
 				if (Globals.isEnabledLogs) {
-					Globals.postCallFlowLogMsg("Game.movePiece() - chessPiecePlaceIdx(" + chessPiecePlaceIdx + ")\n");
+					ChessPiece chessPiecePlace = listOfChessPieces.get(chessPiecePlaceIdx);
+					Globals.postCallFlowLogMsg("Game.move: captures " + chessPiecePlace.getPieceTypeString() + "\n");
 				}
 			}
 			ChessPiece chessPiecePlace = listOfChessPieces.get(chessPiecePlaceIdx); 
 			chessPiecePlace.isAlive = false;
 			numConsecutiveNonKillMoves=0;
+			positionHistoryP1.clear();
+			positionHistoryP2.clear();
 			if (whoseTurn==ChessPiece.PLAYER1) {/*We track number of consecutive kills for player1 in order to unlock blitz achievements*/
 				numConsecutiveKillsPlayer1++;
 			}
@@ -292,6 +325,12 @@ public class Game {
 			numConsecutiveNonKillMoves++;
 			if (whoseTurn == ChessPiece.PLAYER1) {
 				numConsecutiveKillsPlayer1=0;
+			}
+			ArrayList<Long> hist = (whoseTurn == ChessPiece.PLAYER1) ? positionHistoryP1 : positionHistoryP2;
+			long hash = computePositionHash(whoseTurn);
+			if (!hist.contains(hash)) {
+				hist.add(hash);
+				if (hist.size() > POSITION_HISTORY_WINDOW) hist.remove(0);
 			}
 		}
 		if (!isGameAIObject) {
@@ -432,6 +471,8 @@ public class Game {
 				Globals.postCallFlowLogMsg("Game.createListLegalPick():whoseTurn=" + whoseTurn + "\n");
 			}
 		}
+		listLegalPickBlocked.clear();
+		mapPickBlockReason.clear();
 		isKillMode = false;
 		numKills = 0;
 		for (ChessPiece curChessPiece : listOfChessPieces) {
@@ -460,6 +501,9 @@ public class Game {
                         //Globals.postCallFlowLogErrorMsg("DELME2:createListLegalPick,pieceLocation="+curChessPiece.pieceLocation);
 					}
 				}
+			}
+			if (numConsecutiveNonKillMoves > 0) {
+				buildAntiShufflePickLists();
 			}
 		}
 		if (listLegalPick.size() == 0) {
@@ -554,6 +598,164 @@ public class Game {
 			//Globals.postCallFlowLogMsg("Game.getNewMoves(" + curChessPiece.getPieceTypeString() + ").listKillMoves=" + curChessPiece.listKillMoves.toString());
 			//Globals.postCallFlowLogMsg("Game.getNewMoves(" + curChessPiece.getPieceTypeString() + ").listInfluence=" + curChessPiece.listInfluence.toString());
 		}
+	}
+
+	// ---- Anti-shuffle helpers ----
+
+	private long computePositionHash(byte player) {
+		long hash = 1L;
+		for (ChessPiece p : listOfChessPieces) {
+			if (p.isAlive && p.pieceOwner == player) {
+				hash = hash * 131L + p.pieceLocation * 67L + p.pieceType;
+			}
+		}
+		return hash;
+	}
+
+	private long computePositionHashAfterMove(byte player, byte fromSq, byte toSq) {
+		long hash = 1L;
+		for (ChessPiece p : listOfChessPieces) {
+			if (p.isAlive && p.pieceOwner == player) {
+				byte loc = (p.pieceLocation == fromSq) ? toSq : p.pieceLocation;
+				hash = hash * 131L + loc * 67L + p.pieceType;
+			}
+		}
+		return hash;
+	}
+
+	public long computeCompositeDistance() {
+		long dist = 0;
+		for (ChessPiece mine : listOfChessPieces) {
+			if (!mine.isAlive || mine.pieceOwner != whoseTurn) continue;
+			int myRow = (mine.pieceLocation - 1) / 8;
+			int myCol = (mine.pieceLocation - 1) % 8;
+			for (ChessPiece opp : listOfChessPieces) {
+				if (!opp.isAlive || opp.pieceOwner == whoseTurn) continue;
+				int dr = myRow - (opp.pieceLocation - 1) / 8;
+				int dc = myCol - (opp.pieceLocation - 1) % 8;
+				dist += dr * dr + dc * dc;
+			}
+		}
+		return dist;
+	}
+
+	private long computeCompositeDistanceAfterMove(byte fromSq, byte toSq) {
+		long dist = 0;
+		int toRow = (toSq - 1) / 8, toCol = (toSq - 1) % 8;
+		for (ChessPiece mine : listOfChessPieces) {
+			if (!mine.isAlive || mine.pieceOwner != whoseTurn) continue;
+			int myRow = (mine.pieceLocation == fromSq) ? toRow : (mine.pieceLocation - 1) / 8;
+			int myCol = (mine.pieceLocation == fromSq) ? toCol : (mine.pieceLocation - 1) % 8;
+			for (ChessPiece opp : listOfChessPieces) {
+				if (!opp.isAlive || opp.pieceOwner == whoseTurn) continue;
+				int dr = myRow - (opp.pieceLocation - 1) / 8;
+				int dc = myCol - (opp.pieceLocation - 1) % 8;
+				dist += dr * dr + dc * dc;
+			}
+		}
+		return dist;
+	}
+
+	/** Returns bitmask of BLOCK_REASON_* flags for the given pick→place, 0 if the move is allowed. */
+	public int getPlaceBlockReason(ArrayList<Long> history, boolean distActive, long curDist, byte pickSq, byte placeSq) {
+		int reason = 0;
+		long newHash = computePositionHashAfterMove(whoseTurn, pickSq, placeSq);
+		if (history.contains(newHash)) reason |= BLOCK_REASON_REPETITION;
+		if (distActive) {
+			ChessPiece movingPiece = listOfChessPieces.get(chessBoardSqPieceIdx.get(pickSq - 1));
+			if (!movingPiece.isPawn) {
+				long newDist = computeCompositeDistanceAfterMove(pickSq, placeSq);
+				if (newDist >= curDist) reason |= BLOCK_REASON_DISTANCE;
+			}
+		}
+		return reason;
+	}
+
+	private void buildAntiShufflePickLists() {
+		ArrayList<Long> history = (whoseTurn == ChessPiece.PLAYER1) ? positionHistoryP1 : positionHistoryP2;
+		boolean distActive = (numConsecutiveNonKillMoves >= COMPOSITE_DIST_LULL_THRESHOLD);
+		long curDist = distActive ? computeCompositeDistance() : 0;
+
+		ArrayList<Byte> goodPicks = new ArrayList<>();
+		for (Byte pickSq : new ArrayList<>(listLegalPick)) {
+			ChessPiece piece = listOfChessPieces.get(chessBoardSqPieceIdx.get(pickSq - 1));
+			boolean hasGoodPlace = false;
+			int worstReason = 0;
+			for (Byte placeSq : piece.listMoves) {
+				int reason = getPlaceBlockReason(history, distActive, curDist, pickSq, placeSq);
+				if (reason == 0) { hasGoodPlace = true; break; }
+				worstReason |= reason;
+			}
+			if (hasGoodPlace) {
+				goodPicks.add(pickSq);
+			} else {
+				listLegalPickBlocked.add(pickSq);
+				mapPickBlockReason.put(pickSq & 0xFF, worstReason);
+			}
+		}
+		// Fallback: if every pick is blocked, restore all (never freeze)
+		if (goodPicks.isEmpty()) {
+			listLegalPickBlocked.clear();
+			mapPickBlockReason.clear();
+			return;
+		}
+		listLegalPick.clear();
+		listLegalPick.addAll(goodPicks);
+	}
+
+	private void buildPlaceBlockLists(byte pickSq) {
+		if (listLegalPlace.isEmpty()) return;
+		ArrayList<Long> history = (whoseTurn == ChessPiece.PLAYER1) ? positionHistoryP1 : positionHistoryP2;
+		boolean distActive = (numConsecutiveNonKillMoves >= COMPOSITE_DIST_LULL_THRESHOLD);
+		long curDist = distActive ? computeCompositeDistance() : 0;
+
+		ArrayList<Byte> goodPlaces = new ArrayList<>();
+		for (Byte placeSq : listLegalPlace) {
+			int reason = getPlaceBlockReason(history, distActive, curDist, pickSq, placeSq);
+			if (reason == 0) {
+				goodPlaces.add(placeSq);
+			} else {
+				listLegalPlaceBlocked.add(placeSq);
+				mapPlaceBlockReason.put(placeSq & 0xFF, reason);
+			}
+		}
+		// Fallback: if every destination is blocked, restore all (never freeze)
+		if (goodPlaces.isEmpty()) {
+			listLegalPlaceBlocked.clear();
+			mapPlaceBlockReason.clear();
+			return;
+		}
+		listLegalPlace = goodPlaces;
+	}
+
+	/**
+	 * Post-search filter for AI/SIM moves. Returns a non-blocked [pick, place] if one exists,
+	 * otherwise returns the preferred move unchanged (never freeze the AI).
+	 */
+	public int[] findAntiShuffleValidMove(byte preferredPick, byte preferredPlace) {
+		if (isKillMode || numConsecutiveNonKillMoves == 0) return new int[]{preferredPick, preferredPlace};
+		ArrayList<Long> history = (whoseTurn == ChessPiece.PLAYER1) ? positionHistoryP1 : positionHistoryP2;
+		boolean distActive = (numConsecutiveNonKillMoves >= COMPOSITE_DIST_LULL_THRESHOLD);
+		long curDist = distActive ? computeCompositeDistance() : 0;
+
+		if (getPlaceBlockReason(history, distActive, curDist, preferredPick, preferredPlace) == 0) {
+			return new int[]{preferredPick, preferredPlace};
+		}
+		// Try to find a valid place for the preferred pick
+		for (Byte place : listOfChessPieces.get(chessBoardSqPieceIdx.get(preferredPick - 1)).listMoves) {
+			if (getPlaceBlockReason(history, distActive, curDist, preferredPick, place) == 0) {
+				return new int[]{preferredPick, place};
+			}
+		}
+		// Try any pick from the filtered listLegalPick
+		for (Byte pick : listLegalPick) {
+			for (Byte place : listOfChessPieces.get(chessBoardSqPieceIdx.get(pick - 1)).listMoves) {
+				if (getPlaceBlockReason(history, distActive, curDist, pick, place) == 0) {
+					return new int[]{pick, place};
+				}
+			}
+		}
+		return new int[]{preferredPick, preferredPlace}; // absolute fallback
 	}
 
 	public void swapTurn() {

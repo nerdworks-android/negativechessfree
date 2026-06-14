@@ -1,5 +1,6 @@
 package com.nerdworks.negativechessfree;
 
+import com.nerdworks.negativechessfree.BuildConfig;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
@@ -63,7 +64,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 /** This is the core of the application, all game activity originates from here */
 //@SuppressWarnings("unused")
@@ -270,6 +271,13 @@ public class MainActivity extends Activity {
         //if (myLocalDB.getSecureCoinsInTheBank(getSharedPreferences(Globals.SHAREDPREF_GENERAL,Context.MODE_PRIVATE), 1) < 10000) {
         //    SharedPreferencesDB.addCoinsInTheBank(this, -750);
         //}
+
+        if (BuildConfig.DEBUG) {
+            SharedPreferences debugPrefs = getSharedPreferences(Globals.SHAREDPREF_GENERAL, Context.MODE_PRIVATE);
+            if (myLocalDB.getSecureCoinsInTheBank(debugPrefs, 1) < 10000) {
+                myLocalDB.writeSecureCoinsInTheBank(debugPrefs, 10000);
+            }
+        }
 
         flushAbandonedGames();
 		updateOptions();
@@ -587,47 +595,16 @@ public class MainActivity extends Activity {
 
         switch (resIdShopLayout) {
             case R.id.relativeLayout_ShopOption1:
+                if (Globals.isEnabledLogs) {
+                    Globals.postDebugLogMsg("MainActivity.gameButtonOnClick-SCREEN_SHOP, Attempt SKU_BUY_COINS_1000");
+                }
+                myPurchaseHandler.makePurchase((Activity) this, PurchaseHandler.SKU_BUY_COINS_1000);
                 break;
             case R.id.relativeLayout_ShopOption2:
                 if (Globals.isEnabledLogs) {
                     Globals.postDebugLogMsg("MainActivity.gameButtonOnClick-SCREEN_SHOP, Attempt SKU_BUY_COINS_10000");
                 }
-                myPurchaseHandler.makePurchase((Activity) this,PurchaseHandler.SKU_BUY_COINS_10000);
-                break;
-            case R.id.relativeLayout_ShopOption3:
-                DialogInterface.OnClickListener dialogClickListener = new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        switch (which) {
-                            case DialogInterface.BUTTON_POSITIVE:
-                                myLocalDB.addCoinsInTheBank(MainActivity.this,500);
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                };
-                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-                String title = "Under Construction";
-                String str;
-                if (myLocalDB.hasUserBeenGivenFreeCoinsCompensation == Globals.FALSE_INT) {
-                    myLocalDB.writeSecureUserHasBeenGivenFreeCoinsCompensation(MainActivity.this);
-                    str = "Sorry, we have not yet added the ability to get free coins by watching ads. " +
-                            "Please check back in a few days. We have deposited 500 coins as compensation.";
-                    builder.setTitle(title)
-                            .setMessage(str)
-                            .setPositiveButton(R.string.OK, dialogClickListener)
-                            .show();
-                }
-                else {
-                    str = "Sorry, we have not yet added the ability to get free coins by watching ads. " +
-                            "Please check back in a few days.";
-                    builder.setTitle(title)
-                            .setMessage(str)
-                            .setNegativeButton(R.string.OK, dialogClickListener)
-                            .show();
-                }
-
+                myPurchaseHandler.makePurchase((Activity) this, PurchaseHandler.SKU_BUY_COINS_10000);
                 break;
             default:
                 break;
@@ -1275,19 +1252,16 @@ public class MainActivity extends Activity {
 
                 initAllAnimStartOffset(0);
 
-                /*Local prices and description are gotten from the purchase handler*/
-                ((TextView) findViewById(R.id.mainButtonShop1Text)).setText("Ad-Free Game");
-                ((TextView) findViewById(R.id.mainButtonShop1Price)).setText("Free");
+                ((TextView) findViewById(R.id.mainButtonShop1Text)).setText(myPurchaseHandler.getProductDescription(PurchaseHandler.SKU_BUY_COINS_1000));
+                ((TextView) findViewById(R.id.mainButtonShop1Price)).setText(myPurchaseHandler.getProductPrice(PurchaseHandler.SKU_BUY_COINS_1000));
 
                 ((TextView) findViewById(R.id.mainButtonShop2Text)).setText(myPurchaseHandler.getProductDescription(PurchaseHandler.SKU_BUY_COINS_10000));
                 ((TextView) findViewById(R.id.mainButtonShop2Price)).setText(myPurchaseHandler.getProductPrice(PurchaseHandler.SKU_BUY_COINS_10000));
 
-                ((TextView) findViewById(R.id.mainButtonShop3Text)).setText(myPurchaseHandler.getProductDescription(PurchaseHandler.SKU_BUY_COINS_1000));
-                ((TextView) findViewById(R.id.mainButtonShop3Price)).setText("Watch Ad");
-
                 for (int resId : viewsShopScreen) {
                     findViewById(resId).setVisibility(View.VISIBLE);
                 }
+                findViewById(R.id.relativeLayout_ShopOption3).setVisibility(View.GONE);
 
                 break;
 			case SCREEN_SCORES:

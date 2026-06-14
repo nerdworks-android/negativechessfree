@@ -6,7 +6,7 @@ import android.os.Bundle;
 import androidx.core.app.NavUtils;
 import android.view.Menu;
 import android.view.MenuItem;
-import appinventor.ai_ketanh.NegativeChessFree.R;
+import com.nerdworks.negativechessfree.R;
 
 public class CreateProfileActivity extends Activity {
 	@SuppressLint("NewApi")
