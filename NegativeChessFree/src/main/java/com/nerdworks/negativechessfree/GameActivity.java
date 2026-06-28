@@ -2463,7 +2463,7 @@ public class GameActivity extends Activity {
 		myLocalDB.writeSecureIsGameInProgress(this, true);
 		SharedPreferencesDB.setGameInProgressDetails(this, virtualMe, virtualOpponent, gameType);
 
-		if (myGame.isP1AI && simButton != null) {
+		if (myGame.isP1AI && simButton != null && BuildConfig.DEBUG) {
 			simButton.setVisibility(View.VISIBLE);
 			simButton.setText(isSimulationMode ? "SIM ON" : "SIM");
 			simButton.setTextColor(isSimulationMode
@@ -2695,7 +2695,7 @@ public class GameActivity extends Activity {
 					else {
 						// proceed to my turn
 						if (myGame.isP1AI && hintButton != null) hintButton.setVisibility(View.VISIBLE);
-						if (myGame.isP1AI && simButton != null) simButton.setVisibility(View.VISIBLE);
+						if (myGame.isP1AI && simButton != null && BuildConfig.DEBUG) simButton.setVisibility(View.VISIBLE);
 						if (isSimulationMode && myGame.isP1AI) {
 							performOnBackgroundThread(threadTaskSimPlayer2);
 						}
@@ -2922,6 +2922,7 @@ public class GameActivity extends Activity {
 
 	private void checkForBlitzAchievementsToBeUnlocked() {
 		if (gameType == Globals.GAME_TYPE_ONLINE_1ON1) return; // PLAYER1 is opponent in online games
+		if (virtualMe.playerRating <= Globals.CATEGORY_PROFESSIONAL_RATING_THRESHOLD) return;
 		int kills = myGame.numConsecutiveKillsPlayer1;
 		PlayGamesManager pgm = PlayGamesManager.getInstance();
 		if (kills == 3)      pgm.unlockAchievement(this, getString(R.string.achievement_three_blitz));
@@ -4123,20 +4124,24 @@ public class GameActivity extends Activity {
 		boolean isOffline = (gameType == Globals.GAME_TYPE_OFFLINE_1ON1 || gameType == Globals.GAME_TYPE_OFFLINE_TOURNAMENT);
 		boolean isOnline  = (gameType == Globals.GAME_TYPE_ONLINE_1ON1);
 
+		boolean isProfessionalOrAbove = myLocalDB.virtualMe.playerRating > Globals.CATEGORY_PROFESSIONAL_RATING_THRESHOLD;
+
 		// ── Leaderboard scores ────────────────────────────────────────────────
 		if (isOffline) {
 			long rating = myLocalDB.virtualMe.playerRating;
 			pgm.submitScore(this, getString(R.string.leaderboard_rating_vs_computer), rating);
 			// Check rank-based achievements after submitting (async; may reflect previous score)
-			String lbId = getString(R.string.leaderboard_rating_vs_computer);
-			pgm.getLeaderboardRank(this, lbId, rank -> {
-				if (rank <= 0) return;
-				if (rank <= 200) pgm.unlockAchievement(this, getString(R.string.achievement_in_the_know));
-				if (rank <= 100) pgm.unlockAchievement(this, getString(R.string.achievement_trending));
-				if (rank <= 50)  pgm.unlockAchievement(this, getString(R.string.achievement_striking_gold));
-				if (rank <= 10)  pgm.unlockAchievement(this, getString(R.string.achievement_league_of_the_extraordinary));
-				if (rank == 1)   pgm.unlockAchievement(this, getString(R.string.achievement_top_of_the_world));
-			});
+			if (isProfessionalOrAbove) {
+				String lbId = getString(R.string.leaderboard_rating_vs_computer);
+				pgm.getLeaderboardRank(this, lbId, rank -> {
+					if (rank <= 0) return;
+					if (rank <= 200) pgm.unlockAchievement(this, getString(R.string.achievement_in_the_know));
+					if (rank <= 100) pgm.unlockAchievement(this, getString(R.string.achievement_trending));
+					if (rank <= 50)  pgm.unlockAchievement(this, getString(R.string.achievement_striking_gold));
+					if (rank <= 10)  pgm.unlockAchievement(this, getString(R.string.achievement_league_of_the_extraordinary));
+					if (rank == 1)   pgm.unlockAchievement(this, getString(R.string.achievement_top_of_the_world));
+				});
+			}
 		} else if (isOnline) {
 			long rating = myLocalDB.virtualMe.playerOnlineRating;
 			pgm.submitScore(this, getString(R.string.leaderboard_online_rating), rating);
@@ -4145,6 +4150,7 @@ public class GameActivity extends Activity {
 
 		// ── Win-only achievements ─────────────────────────────────────────────
 		if (myGame.gameResult != Game.GAMERESULT_WIN) return;
+		if (!isProfessionalOrAbove) return;
 
 		pgm.unlockAchievement(this, getString(R.string.achievement_winner));
 

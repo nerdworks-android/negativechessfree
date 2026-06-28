@@ -117,6 +117,7 @@ public class Globals {
 	public static final int PLAYER_RATING_MAX=3800;
 	public static final int PLAYER_RATING_MIN=599;
 	public static final int PLAYER_RATING_DEFAULT=599;
+	public static final int CATEGORY_PROFESSIONAL_RATING_THRESHOLD=1599; // playerRating > this → Professional or above
 	public static final int CATEGORY_MASTER_RATING_THRESHOLD=2199; // playerRating > this → Master or above
 	public static final int PLAYER_NEGATIVITY_DEFAULT=0;
 	public static final int COIN_WINNINGS_DEFAULT=0;
