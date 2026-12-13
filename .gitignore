@@ -36,3 +36,10 @@ __pycache__/
 
 # Windows
 Thumbs.db
+
+# Local Play Console automation: driver binary, scratch files, debug screenshots
+chromedriver.exe
+_*.py
+_*.txt
+/screen*.png
+/fullscreen.png
